@@ -2,7 +2,7 @@
 
 **Bedienungsanleitung und Spielregeln**
 
-Online-Version **0.1.0-pilot.14** · Stand: 19.11.2026 · lokal geprüft, Serveraktivierung offen
+Online-Version **0.1.0-pilot.14** · Stand: 19.11.2026 · in beiden Räumen aktiviert; Teilnehmerfunktionen nativ geprüft ([Prüfumfang](osh-planspiel-teilnehmerwechsel-2026-11-19.md#native-bbb-prüfung-am-19-november-2026))
 
 Die vier zusätzlichen Kartensets dieser Fassung sind lokal geprüft und zur Aktivierung in Beispielraum A und Beispielraum B vorbereitet. [Update und Aktivierung](osh-planspiel-update-vier-ideen-2026-11-10.md).
 

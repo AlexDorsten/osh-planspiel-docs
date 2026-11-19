@@ -10,7 +10,7 @@ Das Repository wird unter **AlexDorsten/osh-planspiel-docs** geführt. **Florian
 
 Die maschinenlesbare Zuordnung von Dateien, Urhebern und Lizenzen steht in [`REUSE.toml`](REUSE.toml); die zugehörigen Lizenztexte liegen unter [`LICENSES/`](LICENSES/). [Prüfung und Pflege](CONTRIBUTING.md#lizenzzuordnung-mit-reuse-prüfen).
 
-Öffentliches Dokumentationsrepository für die Planspiel-App in BigBlueButton 4.0. Stand: **19. November 2026**, dokumentierter Quellstand: **0.1.0-pilot.14**. Die Spielleitung kann abwesende Personen pausieren, Rückkehrende wieder aufnehmen und neue Personen im laufenden Spiel hinzufügen. Lokal geprüft und paketiert; Serveraktivierung und native Abnahme dieser Fassung noch offen. Der zuletzt dokumentierte Installationsstand der beiden Räume ist pilot.12.
+Öffentliches Dokumentationsrepository für die Planspiel-App in BigBlueButton 4.0. Stand: **19. November 2026**, dokumentierter Quell- und Installationsstand beider Räume: **0.1.0-pilot.14**. Die Spielleitung kann abwesende Personen pausieren, Rückkehrende wieder aufnehmen und neue Personen im laufenden Spiel hinzufügen. Diese Funktionen wurden zusätzlich zu den lokalen Prüfungen nativ in beiden BBB-Räumen geprüft, einschließlich Teamübernahme, Phasenwechsel und Wiederherstellung nach Neuladen. [Prüfumfang und verbleibende Grenzen](docs/osh-planspiel-teilnehmerwechsel-2026-11-19.md#native-bbb-prüfung-am-19-november-2026).
 
 ## Einstieg
 

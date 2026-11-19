@@ -1,6 +1,6 @@
 # Aktueller Stand und Abnahme
 
-Stand: **19. November 2026** · Quellstand **0.1.0-pilot.14** (lokal geprüft; Aktivierung und native Live-Abnahme offen). Zuletzt live bestätigt: **pilot.5** · SDK **1.0.0-beta.3** · Ereignisprotokoll **4**, Historien mit Protokoll 2/3 lesbar; JSON-Exportformat 3.
+Stand: **19. November 2026** · Quell- und Installationsstand beider Räume **0.1.0-pilot.14**, Teilnehmerfunktionen nativ geprüft · SDK **1.0.0-beta.3** · Ereignisprotokoll **4**, Historien mit Protokoll 2/3 lesbar; JSON-Exportformat 3. Dies ist eine gezielte Funktionsprüfung, keine vollständige Abnahme aller Spielformen und BBB-Medienfunktionen.
 
 ## Implementiert
 
@@ -24,6 +24,8 @@ Stand: **19. November 2026** · Quellstand **0.1.0-pilot.14** (lokal geprüft; A
 
 | Ebene | Nachweis |
 | --- | --- |
+| Aktivierung pilot.14, am 19. November | Beide Raumverweise bestätigt, alle zwölf HTTPS-Dateien identisch mit dem Release; pilot.14 in beiden echten Konferenzen geladen. Ideen unverändert, kein Dienstneustart. |
+| Native Teilnehmerprüfung pilot.14 | Offene Frage beim Austritt, vollständige Pause, spätere Aufnahme, Rückkehr mit neuer BBB-Kennung, eigener Zug und Phasenwechsel trotz pausierter Figur erfolgreich. Teamübernahme und regulärer Zug eines neuen Teammitglieds geprüft. Exporte nach Neuladen und aus drei 2D-/3D-Clients identisch. [Prüfumfang und Grenzen](osh-planspiel-teilnehmerwechsel-2026-11-19.md#native-bbb-prüfung-am-19-november-2026). |
 | Teilnehmerwechsel, am 19. November | 59 TypeScript-, 18 Python- und 5 Ruby-Tests, Typprüfung, Build/Paket sowie Browserprüfung mit mehreren Clients, Einzel-/Teammodus, Rückkehr, Neuladen und mobiler Ansicht bestanden; [Details](osh-planspiel-teilnehmerwechsel-2026-11-19.md) |
 | Lokal, am 10. November | Typprüfung, 44 TypeScript-Tests, Build/Paket, zwölf Python-Installations-/Updateprüfungen, vier Ruby-Tests erfolgreich |
 | Kartensets pilot.13 | Sechs Vorauswahlen, 87er-Spielstart, passende Frage, später Beitritt, Neuladen und schmale Ansicht im Browser; vollständiger Verbrauch aller sechs Sets im Modelltest |
@@ -36,16 +38,16 @@ Stand: **19. November 2026** · Quellstand **0.1.0-pilot.14** (lokal geprüft; A
 | Native BBB-Partie | pilot.5 geladen; gestartete Partie und bestätigter Wurf 3 beim späteren Beitritt sichtbar |
 | Nutzerrückmeldung | Startfehler tritt nicht mehr auf |
 
-Die beobachtete Live-Partie wurde von den vorhandenen Teilnehmenden bedient. Der Prüfclient hat sie lesend nachvollzogen und anschließend seine eigene Konferenzverbindung beendet.
+Die historische pilot.5-Partie wurde von den vorhandenen Teilnehmenden bedient und lesend nachvollzogen. Die pilot.14-Prüfung verwendete eigene gekennzeichnete Testteilnehmer in zuvor unbesetzten Räumen. Alle Testclients sind danach regulär ausgetreten.
 
 ## Noch live abzunehmen
 
-pilot.12 ist für beide Räume eingerichtet; die getrennten Ideenlisten wurden am 10. November ausgelesen. pilot.14 ist lokal vorbereitet und noch nicht aktiviert; der aktuelle Serverstand wurde in dieser Umsetzung nicht erneut geprüft. [Gemeinsames Update und Rückweg zu pilot.12](osh-planspiel-update-vier-ideen-2026-11-10.md). Zusätzlich persönliche Ansichten, Hütchen nur in 3D und gemeinsam wartende Figuren in einer echten BBB-Konferenz prüfen.
+pilot.14 ist für beide Räume aktiviert und dort geladen worden. Persönliche 2D-/3D-Ansichten, eigene Züge, Teamübernahme und die wichtigsten Teilnehmerwechsel sind nativ geprüft. [Gemeinsames Update und Rückweg zu pilot.12](osh-planspiel-update-vier-ideen-2026-11-10.md). Die folgenden erweiterten Abnahmefälle bleiben offen:
 
-1. Eigenen Zug ohne Präsentationsrecht durchgehend bedienen und zum nächsten Spieler wechseln.
-2. Teamrotation für 2+2, 2+3, 2+2+2 und 3+3 einschließlich Phasengrenze durchspielen.
+1. Präsentatorwechsel während des Spiels und zeitgleiche Verwaltungsaktionen prüfen.
+2. Weitere Teamaufteilungen und Teamrotation über die Phasengrenze durchspielen; geprüft wurde 2+2 mit Erweiterung auf 3+2 einschließlich eines pausierten Platzes.
 3. Alle sechs Phasen mit Überschießen, Warten, Fazitpflicht und Abschluss durchlaufen.
-4. Teilnehmerwechsel aus #17 nativ prüfen: Abbruch vor/nach Würfeln, offene Frage, abwesendes Team, vollständige Pause, Wiederaufnahme mit unveränderter/neuer Kennung sowie Aufnahme während eines Zuges und Fazits.
+4. Erzwungenen Netzwerkverlust, vollständig abwesendes Team, Wiederaufnahme eines pausierten Platzes mit unveränderter Kennung und Aufnahme während des Fazits nativ prüfen. Regulärer Austritt, offene Frage, vollständige Pause im Einzelmodus, neue Kennung und Aufnahme während eines Zuges sind geprüft.
 5. Export und Darstellung auf kleinen Fenstern sowie zusammen mit Audio, Video und Präsentation abnehmen.
 
 Für die Kartensets sind die Auswahl aller sechs Ideen, dieselbe Frage bei mehreren Teilnehmenden, Wiederbeitritt und der Wechsel zur nächsten Phase noch nativ in BBB abzunehmen.

@@ -2,7 +2,7 @@
 
 > Betriebsangaben sind anonymisierte Beispiele. [Platzhalter und Übertragung auf eine eigene Instanz](datenschutz-und-betriebsbeispiele.md) vor der Ausführung beachten.
 
-Stand: **19. November 2026** · dokumentierter Quellstand: **0.1.0-pilot.14** (lokal geprüft, Aktivierung offen; zuletzt live bestätigt: pilot.5) · Ereignisprotokoll: **4** (Historien mit Protokoll 2/3 lesbar).
+Stand: **19. November 2026** · dokumentierter Quell- und Installationsstand: **0.1.0-pilot.14** (beide Räume aktiviert, Teilnehmerfunktionen nativ geprüft) · Ereignisprotokoll: **4** (Historien mit Protokoll 2/3 lesbar). [Live-Prüfumfang und Grenzen](osh-planspiel-teilnehmerwechsel-2026-11-19.md#native-bbb-prüfung-am-19-november-2026).
 
 Dieses How-to führt durch den vorhandenen Quellcode: lokal bauen, einen gemeinsamen Spielzug nachvollziehen, Änderungen implementieren, prüfen und als BBB-Plugin ausliefern. Es setzt Grundkenntnisse in TypeScript, React und Terminalbefehlen voraus. Das Dokumentationsrepository enthält diese Anleitung; für die Befehle wird zusätzlich die Arbeitskopie des Anwendungsprojekts mit `apps/osh-planspiel/` benötigt.
 
