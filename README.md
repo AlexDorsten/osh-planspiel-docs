@@ -10,7 +10,7 @@ Das Repository wird unter **AlexDorsten/osh-planspiel-docs** geführt. **Florian
 
 Die maschinenlesbare Zuordnung von Dateien, Urhebern und Lizenzen steht in [`REUSE.toml`](REUSE.toml); die zugehörigen Lizenztexte liegen unter [`LICENSES/`](LICENSES/). [Prüfung und Pflege](CONTRIBUTING.md#lizenzzuordnung-mit-reuse-prüfen).
 
-Öffentliches Dokumentationsrepository für die Planspiel-App in BigBlueButton 4.0. Stand: **19. November 2026**, dokumentierter Quell- und Installationsstand beider Räume: **0.1.0-pilot.14**. Die Spielleitung kann abwesende Personen pausieren, Rückkehrende wieder aufnehmen und neue Personen im laufenden Spiel hinzufügen. Diese Funktionen wurden zusätzlich zu den lokalen Prüfungen nativ in beiden BBB-Räumen geprüft, einschließlich Teamübernahme, Phasenwechsel und Wiederherstellung nach Neuladen. [Prüfumfang und verbleibende Grenzen](docs/osh-planspiel-teilnehmerwechsel-2026-11-19.md#native-bbb-prüfung-am-19-november-2026).
+Öffentliches Dokumentationsrepository für die Planspiel-App in BigBlueButton 4.0. Stand: **19. November 2026**, lokal implementierter und paketierter Quellstand **0.1.0-pilot.15**, installierter Stand beider Räume weiterhin **0.1.0-pilot.14**. pilot.15 macht die gespeicherte Ideensammlung vor dem Spiel für alle Konferenzteilnehmenden lesbar; die Aktivierung und native Prüfung dieser Erweiterung stehen noch aus. [Funktion, Rechte und Update](docs/osh-planspiel-ideensammlung-2026-11-19.md). Die Spielleitung kann abwesende Personen pausieren, Rückkehrende wieder aufnehmen und neue Personen im laufenden Spiel hinzufügen. Diese Funktionen wurden zusätzlich zu den lokalen Prüfungen nativ in beiden BBB-Räumen geprüft, einschließlich Teamübernahme, Phasenwechsel und Wiederherstellung nach Neuladen. [Prüfumfang und verbleibende Grenzen](docs/osh-planspiel-teilnehmerwechsel-2026-11-19.md#native-bbb-prüfung-am-19-november-2026).
 
 ## Einstieg
 
@@ -23,6 +23,7 @@ Die maschinenlesbare Zuordnung von Dateien, Urhebern und Lizenzen steht in [`REU
 | Online-Spiel vorbereiten und spielen | [Bedienung und Spielregeln](docs/osh-planspiel-bedienungsanleitung-online.md) · [PDF, Stand pilot.12](pdf/OSH-Planspiel_Bedienungsanleitung_Online_v0.1.0-pilot.12.pdf) |
 | Installation und Updates durchführen | [Aktueller Ablauf im How-to](docs/osh-planspiel-implementierung-howto.md#11-in-bbb-einbinden-und-aktualisieren) |
 | Individuelle Kartensets nutzen und aktivieren | [Vier neue 87er-Sets und gemeinsames Raumupdate](docs/osh-planspiel-update-vier-ideen-2026-11-10.md) |
+| Ideen vor dem Spiel gemeinsam ansehen | [Ideensammlung pilot.15: Umsetzung und Prüfungen](docs/osh-planspiel-ideensammlung-2026-11-19.md) |
 | Ideen anlegen, dauerhaft speichern und aktualisieren | [Update pilot.11](docs/osh-planspiel-update-ideen-2026-11-07.md) |
 | Aktualisierte Spielpläne drucken | [Drei Spielpläne als A3-PDF v0.2](pdf/OSH-Planspiel_Spielplaene_v0.2.pdf) |
 | Änderungen nachverfolgen | [Changelog](CHANGELOG.md) |
@@ -45,9 +46,9 @@ Dieses Repository enthält Anleitungen, Versionsnotizen, eine Bedienungs-PDF, Ab
 
 Für ausführbare Entwicklungsbefehle wird die Anwendungsarbeitskopie mit `apps/osh-planspiel/` benötigt. Pfade dieses Namens in den Dokumenten beziehen sich auf jene Arbeitskopie. [Quellstand und Prüfungen](docs/quellstand-und-pruefungen.md) halten die zugehörigen Dateiprüfsummen fest.
 
-Die Markdown-Anleitungen beschreiben pilot.14; die bisherige Bedienungs-PDF bleibt ausdrücklich der ältere Stand pilot.12. Beide Fassungen arbeiten mit sechs persönlichen Ansichten (1–3 und 7–9). Die dritte Phase heißt „Verteilung“. Die drei Bitmap-Spielpläne zeigen dort acht getrennte Felder; die sechs gleich großen Sektoren orientieren sich an der freigegebenen Referenz. Frühere PDFs und Abbildungen bleiben als historische Stände erhalten. Die Würfelanimation ist ein Entwurf und noch kein Bestandteil dieser App-Version.
+Die Markdown-Anleitungen beschreiben den lokal vorbereiteten Stand pilot.15; die bisherige Bedienungs-PDF bleibt ausdrücklich der ältere Stand pilot.12. Beide Fassungen arbeiten mit sechs persönlichen Ansichten (1–3 und 7–9). Die dritte Phase heißt „Verteilung“. Die drei Bitmap-Spielpläne zeigen dort acht getrennte Felder; die sechs gleich großen Sektoren orientieren sich an der freigegebenen Referenz. Frühere PDFs und Abbildungen bleiben als historische Stände erhalten. Die Würfelanimation ist ein Entwurf und noch kein Bestandteil dieser App-Version.
 
-Das [KI-Konzept](docs/ki-funktionen-konzept.md) beschreibt unter anderem Fazit-Assistent, Perspektiven-Coach, Solospiel-Begleitung und mögliche Transkriptunterstützung. Es enthält Vorschläge für spätere Erweiterungen; auch pilot.13 besitzt diese Funktionen noch nicht.
+Das [KI-Konzept](docs/ki-funktionen-konzept.md) beschreibt unter anderem Fazit-Assistent, Perspektiven-Coach, Solospiel-Begleitung und mögliche Transkriptunterstützung. Es enthält Vorschläge für spätere Erweiterungen; auch pilot.15 besitzt diese Funktionen noch nicht.
 
 ## Historische Änderungsblätter
 

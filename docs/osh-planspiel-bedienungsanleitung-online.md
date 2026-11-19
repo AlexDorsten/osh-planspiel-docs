@@ -2,9 +2,9 @@
 
 **Bedienungsanleitung und Spielregeln**
 
-Online-Version **0.1.0-pilot.14** · Stand: 19.11.2026 · in beiden Räumen aktiviert; Teilnehmerfunktionen nativ geprüft ([Prüfumfang](osh-planspiel-teilnehmerwechsel-2026-11-19.md#native-bbb-prüfung-am-19-november-2026))
+Beschriebener Quellstand **0.1.0-pilot.15** · Stand: 19.11.2026 · lokal geprüft, noch nicht aktiviert. In beiden Räumen läuft weiterhin pilot.14 mit nativ geprüften Teilnehmerfunktionen ([Prüfumfang](osh-planspiel-teilnehmerwechsel-2026-11-19.md#native-bbb-prüfung-am-19-november-2026)).
 
-Die vier zusätzlichen Kartensets dieser Fassung sind lokal geprüft und zur Aktivierung in Beispielraum A und Beispielraum B vorbereitet. [Update und Aktivierung](osh-planspiel-update-vier-ideen-2026-11-10.md).
+Neu in pilot.15: Alle können vor dem Start die gespeicherten Ideen des Raums ansehen. [Umsetzung, Prüfungen und noch ausstehende Aktivierung](osh-planspiel-ideensammlung-2026-11-19.md).
 
 ## Gemeinsam eine Idee durchspielen
 
@@ -19,15 +19,23 @@ Das Spiel läuft im Präsentationsbereich von BigBlueButton (BBB). Ihr sprecht �
 ## In vier Schritten loslegen
 
 1. Gemeinsam Beispielraum A beitreten und im Apps-Bereich **OSH-Planspiel** öffnen.
-2. Die Spielleitung wählt Idee, Mitspielende und Spielweise und startet das Spiel.
+2. Gemeinsam die gespeicherten Ideen ansehen und besprechen. Die Spielleitung wählt Idee, Mitspielende und Spielweise und startet das Spiel.
 3. Die jeweils aktive Person würfelt. Alle diskutieren die Perspektive oder Frage; die aktive Person bestätigt den Zug.
 4. Alle warten am Phasenende. Die Spielleitung speichert euer Fazit und beginnt die nächste Phase. Zum Schluss die Ergebnisse exportieren.
 
 <!-- pagebreak -->
 
+## Ideen vor dem Spiel gemeinsam ansehen
+
+Ohne Präsentationsrecht seht ihr unter **„Eure Ideensammlung“** alle gespeicherten Titel des Raums. Wählt einen Titel, um die vollständige Beschreibung zu lesen. Jede Person stöbert unabhängig; eure Auswahl verändert die Vorbereitung der Spielleitung nicht. Auch später Beigetretene erhalten die Sammlung.
+
+Gespeicherte Änderungen werden bei sichtbarer App ungefähr alle fünf Sekunden abgefragt. **„Ideen aktualisieren“** lädt sie sofort neu. Ungespeicherte Entwürfe der Spielleitung sind hier nicht sichtbar. Gibt es noch keine gespeicherten Ideen, erscheint ein entsprechender Hinweis. Nach dem Spielstart wechselt die Ansicht automatisch zum gemeinsamen Spielfeld.
+
+Bei einem vorübergehenden Ladefehler bleibt der letzte Stand mit einem Hinweis sichtbar. Wird der Zugriff verweigert, wird die Sammlung ausgeblendet. Verbindung prüfen, erneut aktualisieren und bei anhaltendem Fehler die Spielleitung informieren.
+
 ## Ideen für euren Konferenzraum verwalten
 
-Neben „Welche Idee betrachtet ihr?“ stehen drei Buttons. Darunter wählt ihr eine bereits gespeicherte Idee anhand ihres Titels aus.
+Nur die Spielleitung kann Ideen bearbeiten. Neben „Welche Idee betrachtet ihr?“ stehen drei Buttons. Darunter wählt ihr eine bereits gespeicherte Idee anhand ihres Titels aus.
 
 - **Idee anlegen:** Öffnet einen leeren Entwurf für Titel und Beschreibung.
 - **Idee speichern:** Speichert eine neue Idee oder Änderungen an der ausgewählten Idee dauerhaft für diesen Raum. Die Bestätigung abwarten.
@@ -43,13 +51,13 @@ Beim Spielstart erhalten alle Teilnehmenden dieselbe Kopie von Titel und Beschre
 
 ![Ideenauswahl mit Titel und vierzeiliger Beispielbeschreibung.](../assets/ideen-pilot11/einstieg.png)
 
-*Ideenverwaltung im lokalen Browserprüfstand; nur für die Spielleitung sichtbar.*
+*Bearbeitungsformular aus dem lokalen Browserprüfstand pilot.11; dieses Formular bleibt der Spielleitung vorbehalten. Die gespeicherte Sammlung ist ab pilot.15 für alle lesbar.*
 
 <!-- pagebreak -->
 
 ## 1. Vorbereiten und Mitspielende aufnehmen
 
-Die **Spielleitung ist die Person mit BBB-Präsentationsrecht**. Das muss nicht dieselbe Rolle wie die BBB-Moderation sein. Ohne Präsentationsrecht seht ihr vor dem Spielstart den Hinweis „Der Präsentator startet das Spiel“ und wartet auf die gemeinsame Spielansicht.
+Die **Spielleitung ist die Person mit BBB-Präsentationsrecht**. Das muss nicht dieselbe Rolle wie die BBB-Moderation sein. Ohne Präsentationsrecht könnt ihr vor dem Spielstart die gespeicherte Ideensammlung ansehen. Vorbereitung und Spielstart bleiben bei der Spielleitung.
 
 1. Die Spielleitung wählt unter „Welche Idee betrachtet ihr?“ eine gespeicherte Idee oder legt eine neue an. Titel und Beschreibung sind getrennte Felder.
 2. Unter „Mitspielende aus dieser Konferenz“ erscheinen die aktuellen BBB-Namen. Bis zu sechs Personen sind vorausgewählt. Mit den Kästchen wählt ihr aus, wer tatsächlich mitspielt.
@@ -187,7 +195,8 @@ Zu Beginn jeder neuen Phase stehen alle Figuren wieder an der gewählten Startpo
 
 | Situation | Vorgehen |
 | --- | --- |
-| Vor dem Start sind keine Auswahlen sichtbar | Warteansicht: Nur die Person mit BBB-Präsentationsrecht bereitet das Spiel vor. |
+| Vor dem Start fehlen Bearbeitung und Startbutton | Nur die Person mit BBB-Präsentationsrecht bereitet das Spiel vor. Alle anderen können gespeicherte Ideen ansehen. |
+| Gespeicherte Ideen fehlen oder wirken veraltet | „Ideen aktualisieren“ wählen; Lade- oder Zugriffshinweis beachten. Ungespeicherte Entwürfe sind nur für die Spielleitung sichtbar. |
 | „Planspiel beginnen“ ist gesperrt | Teilnehmerauswahl und Idee prüfen, Kartenmodus und gegebenenfalls passendes Set auswählen und BBB-Verbindung abwarten. |
 | „Würfeln“ fehlt | Aktiven Namen prüfen. Nur diese Person bedient den Zug. Angekommene Figuren warten. |
 | Eine Person hat die Verbindung verloren | Rückkehr abwarten oder unter „Mitspielende“ pausieren. Bei neuer BBB-Kennung den bestehenden Platz wieder zuordnen; bei gleicher Kennung einen pausierten Platz wieder aufnehmen. |

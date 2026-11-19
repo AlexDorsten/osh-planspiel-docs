@@ -2,6 +2,14 @@
 
 Dieses Changelog unterscheidet Änderungen der Dokumentation von App-Releases. Der Eintrag einer geplanten Funktion bedeutet keine Auslieferung. Historische Einträge wurden am 6. November 2026 aus den vorhandenen Änderungs- und Prüfunterlagen zusammengestellt.
 
+## App 0.1.0-pilot.15 – lokal vorbereitet am 2026-11-19
+
+- [Issue #19](https://github.com/AlexDorsten/osh-planspiel-docs/issues/19): Alle angemeldeten Konferenzmitglieder können vor dem Spiel die gespeicherten Ideen ihres Raums mit Titel und vollständiger Beschreibung ansehen. Auswahl je Person unabhängig; Bearbeiten, Löschen und Spielstart bleiben bei der Spielleitung.
+- Automatische Aktualisierung bei sichtbarem Dokument alle fünf Sekunden sowie manuelles Nachladen; spätere Beitritte, leere Sammlungen, Löschungen und Rollenwechsel berücksichtigt. Ungespeicherte Entwürfe bleiben lokal. Ladefehler kennzeichnen den letzten Stand; verweigerter Zugriff entfernt ihn.
+- Ideen-Dienst trennt Lesen für authentifizierte Raumteilnehmende von Schreibrechten für Präsentatoren. Raumzuordnung und Online-Sitzung werden weiterhin bei jeder Anfrage geprüft; Speicherformat und Spielereignisse bleiben unverändert.
+- Vorbereiteter Zwei-Raum-Updater ergänzt den Dienstwechsel mit Prüfung, Journal und Rückweg auf pilot.14. Er erhält gespeicherte Ideen und Konfiguration und startet bei Bedarf ausschließlich den Ideen-Dienst neu. Kein Upload oder Aktivieren von pilot.15 erfolgt; Serverstand bleibt pilot.14.
+- Typprüfung, 59 TypeScript-, 31 Python- und sechs Ruby-Tests (26 Assertions), Build/Paket und fünf Paketprüfsummen erfolgreich. Browserprüfung mit mehreren Clients, getrennten Räumen, Fehlerfällen und 390-Pixel-Ansicht bestanden. [Umsetzung, Prüfung und Aktivierung](docs/osh-planspiel-ideensammlung-2026-11-19.md). Native BBB-Abnahme dieser Erweiterung noch offen; historische PDFs unverändert.
+
 ## App 0.1.0-pilot.14 – aktiviert und nativ geprüft am 2026-11-19
 
 - [Issue #17](https://github.com/AlexDorsten/osh-planspiel-docs/issues/17): Spielleitung kann abwesende Personen pausieren, Rückkehrende wieder aufnehmen und neue Personen während des Spiels hinzufügen. Neuer Reiter „Mitspielende“, unveränderte Grenze von sechs belegten Plätzen einschließlich Pausen.

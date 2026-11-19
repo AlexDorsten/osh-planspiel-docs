@@ -1,12 +1,12 @@
 # Aktueller Stand und Abnahme
 
-Stand: **19. November 2026** · Quell- und Installationsstand beider Räume **0.1.0-pilot.14**, Teilnehmerfunktionen nativ geprüft · SDK **1.0.0-beta.3** · Ereignisprotokoll **4**, Historien mit Protokoll 2/3 lesbar; JSON-Exportformat 3. Dies ist eine gezielte Funktionsprüfung, keine vollständige Abnahme aller Spielformen und BBB-Medienfunktionen.
+Stand: **19. November 2026** · Quellstand **0.1.0-pilot.15**, lokal geprüft und paketiert; installierter Stand beider Räume weiterhin **0.1.0-pilot.14**, dessen Teilnehmerfunktionen nativ geprüft sind · SDK **1.0.0-beta.3** · Ereignisprotokoll **4**, Historien mit Protokoll 2/3 lesbar; JSON-Exportformat 3. Dies ist eine gezielte Funktionsprüfung, keine vollständige Abnahme aller Spielformen und BBB-Medienfunktionen.
 
 ## Implementiert
 
 - Alternative Original-/Individualauswahl; sechs Sets: zwei unveränderte mit je 47 und vier neue mit je 87 phasenbezogenen Fragen, gemeinsamer Set-Kennung und Wiederherstellung beim späteren Beitritt.
 
-- Ideenverwaltung mit Titel, Beschreibung, Auswahl und drei Aktionsbuttons; raumweise gegliederte, dauerhafte JSON-Datei auf demselben BBB-Server. Server prüft Präsentatorrecht für jeden Zugriff.
+- Ideenverwaltung mit Titel, Beschreibung, Auswahl und drei Aktionsbuttons; raumweise gegliederte, dauerhafte JSON-Datei auf demselben BBB-Server. Ab pilot.15 können alle aktuell angemeldeten Konferenzmitglieder vor dem Start gespeicherte Titel und Beschreibungen lesen und unabhängig auswählen. Der Server prüft die Raumzugehörigkeit für jeden Zugriff und zusätzlich das Präsentatorrecht für Speichern und Löschen.
 - TypeScript-/React-Plugin im BBB-Hauptbereich mit sechs persönlichen Ansichten: drei in 2D (1–3) und drei vollständige Bitmap-Spielpläne (7–9) mit fester Perspektive.
 - Lokale Auswahl je BBB-Kennung, Hütchen ausschließlich in 3D, runde Figuren weiterhin in 2D. 48 Felder ohne Feldnummern in allen 3D-Ansichten; Bitmap-Figuren folgen den gemessenen Markermittelpunkten. Schwebende Seitenleiste in allen 3D-Ansichten.
 - Überarbeitete Tischszenen ausschließlich in den bestehenden Ansichten 7–9: passende Bitmap-Oberflächen, Papierkarte, bestätigter Würfelwert und reale Kartenanzahl. Glatte Körperkonturen und räumlicher Würfel mit Augen auf allen sichtbaren Flächen; Ansichten 4–6 entfernt, gespeicherte Auswahl wird migriert. Ansichten 1–3 bleiben erhalten.
@@ -24,6 +24,7 @@ Stand: **19. November 2026** · Quell- und Installationsstand beider Räume **0.
 
 | Ebene | Nachweis |
 | --- | --- |
+| Ideensammlung pilot.15, am 19. November | Typprüfung, 59 TypeScript-, 31 Python- und sechs Ruby-Tests (26 Assertions), Build/Paket und fünf Paketprüfsummen erfolgreich. Mehrere Browserclients: gespeicherte Änderungen, späterer Beitritt, unabhängige Auswahl, Löschen, leere Sammlung, Neuladen, getrennte Räume, Rollenwechsel, Fehlerfälle, Spielstart und 390-Pixel-Ansicht geprüft. [Details und Grenzen](osh-planspiel-ideensammlung-2026-11-19.md). |
 | Aktivierung pilot.14, am 19. November | Beide Raumverweise bestätigt, alle zwölf HTTPS-Dateien identisch mit dem Release; pilot.14 in beiden echten Konferenzen geladen. Ideen unverändert, kein Dienstneustart. |
 | Native Teilnehmerprüfung pilot.14 | Offene Frage beim Austritt, vollständige Pause, spätere Aufnahme, Rückkehr mit neuer BBB-Kennung, eigener Zug und Phasenwechsel trotz pausierter Figur erfolgreich. Teamübernahme und regulärer Zug eines neuen Teammitglieds geprüft. Exporte nach Neuladen und aus drei 2D-/3D-Clients identisch. [Prüfumfang und Grenzen](osh-planspiel-teilnehmerwechsel-2026-11-19.md#native-bbb-prüfung-am-19-november-2026). |
 | Teilnehmerwechsel, am 19. November | 59 TypeScript-, 18 Python- und 5 Ruby-Tests, Typprüfung, Build/Paket sowie Browserprüfung mit mehreren Clients, Einzel-/Teammodus, Rückkehr, Neuladen und mobiler Ansicht bestanden; [Details](osh-planspiel-teilnehmerwechsel-2026-11-19.md) |
@@ -41,6 +42,8 @@ Stand: **19. November 2026** · Quell- und Installationsstand beider Räume **0.
 Die historische pilot.5-Partie wurde von den vorhandenen Teilnehmenden bedient und lesend nachvollzogen. Die pilot.14-Prüfung verwendete eigene gekennzeichnete Testteilnehmer in zuvor unbesetzten Räumen. Alle Testclients sind danach regulär ausgetreten.
 
 ## Noch live abzunehmen
+
+pilot.15 ist noch nicht installiert. Nach der Aktivierung sind der Zugriff ohne Präsentationsrecht, gespeicherte Änderungen, Raumtrennung und spätere Beitritte in beiden echten BBB-Räumen zu prüfen. Der vorbereitete Updater aktualisiert dafür auch den Ideen-Dienst. [Ablauf und Rückweg](osh-planspiel-ideensammlung-2026-11-19.md#aktivierung-und-rückweg).
 
 pilot.14 ist für beide Räume aktiviert und dort geladen worden. Persönliche 2D-/3D-Ansichten, eigene Züge, Teamübernahme und die wichtigsten Teilnehmerwechsel sind nativ geprüft. [Gemeinsames Update und Rückweg zu pilot.12](osh-planspiel-update-vier-ideen-2026-11-10.md). Die folgenden erweiterten Abnahmefälle bleiben offen:
 
