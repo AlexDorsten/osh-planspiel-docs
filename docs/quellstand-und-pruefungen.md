@@ -1,13 +1,13 @@
 # Quellstand und Prüfungen
 
-Stand: **19. November 2026** · lokal implementierte und geprüfte App **0.1.0-pilot.16**, SDK **1.0.0-beta.3**, Ereignisprotokoll **5** (Historien 2/3/4 lesbar), JSON-Exportformat **4**, Import 3/4. **pilot.16 ist noch nicht aktiviert oder nativ geprüft.** Installiert bleibt pilot.15, dessen Ideensammlung in beiden echten BBB-Räumen geprüft wurde.
+Stand: **19. November 2026** · pilot.16 wurde in beiden Räumen aktiviert. Nummernvergabe, Speicherung und Wiederaufnahme wurden in einer echten BBB-Konferenz geprüft; im zweiten Raum wurde die geladene Version bestätigt. **pilot.17 ist in beiden Räumen aktiviert; Zentrierung, Klappanzeige und Nummerneingabe wurden in einer frischen BBB-Konferenz geprüft.** Quellstand **0.1.0-pilot.17**, SDK **1.0.0-beta.3**, Ereignisprotokoll **5**, Export **4**, Import **3/4**.
 
-Die Anwendungsarbeitskopie hat keine eigene Git-Revision. Die SHA-256-Werte bezeichnen die geprüften Quellen relativ zu `apps/osh-planspiel/`; ausführbare Quellen und Installationspakete liegen außerhalb dieses Dokumentationsrepos. Die Umsetzung von #20 ist lokal als Quellsicherung und verifizierter Patch gegen pilot.15 festgehalten.
+Die Anwendungsarbeitskopie hat keine eigene Git-Revision. Die SHA-256-Werte bezeichnen die geprüften Quellen relativ zu `apps/osh-planspiel/`; ausführbare Quellen und Installationspakete liegen außerhalb dieses Dokumentationsrepos. Die Umsetzung von #20 ist lokal als Quellsicherung und verifizierter Patch gegen pilot.15 festgehalten; die Oberflächenkorrektur erhält eine eigene Sicherung gegen pilot.16.
 
 | Datei | SHA-256 |
 | --- | --- |
-| `package.json` | `783333876d71f8312ee738758a0ac5f22810736537c9fe6f9d6975712a96f302` |
-| `package-lock.json` | `c38c52d4e419aa174d39ab8f7a5298f85e84f2cadec5a04bb0812cb023ca25f9` |
+| `package.json` | `8a96bee9e96b9bc13f1524b7edacda13dfd7a405f9c54d62fe6b9e1bdfdd6fce` |
+| `package-lock.json` | `bd1f39d32b8a5f72c69bafdeb0d6c86425483040a4b9fdc729a575bfe75e86f3` |
 | `src/plugin.tsx` | `33d4ec8de638b5b350e67eedd642600294dc4c08c1b7dd689bccac2d75d088b7` |
 | `src/model.ts` | `aee5ef161788bfc05797acebeaa4b5f49bc5992d4f18058d176208d8ce8c21c0` |
 | `src/store.ts` | `12f6c5f0d8ec68fb36099ee8d0dc0723dfb750540105d87e03ef877bd310cb52` |
@@ -19,13 +19,13 @@ Die Anwendungsarbeitskopie hat keine eigene Git-Revision. Die SHA-256-Werte beze
 | `src/bitmap-geometry.ts` | `411e1f0d4e1ed04a54e8063cfa37d603cec65e6b8ce7316196d1d7348c7d56df` |
 | `src/views.ts` | `84396e70603c9acce35855b0ce893802c1471503277ab6c005299e0f5c7b7b95` |
 | `src/table-accessories.tsx` | `0affd5bd0eb9e3bd292660f1f4be6f641a575b7a620286661c2019b9278e6121` |
-| `src/styles.css` | `268502b2444cf1e3f91c9694277d917e68ae20269ae27d28af7911edc8898c2e` |
+| `src/styles.css` | `32893d069aaf93124bdcf882a48e2b5b4ed5ea953e706027543fc5e35b6dac24` |
 | `tests/views.test.ts` | `b233391e7a81bb78322c0e86e63475ed867cd1eedbe0d61411e8a8c6482fd318` |
 | `scripts/build.mjs` | `d8f0cb2351452c80eec65894ee163f76aa80c5cc5537d7f997845fb3cbc51560` |
-| `scripts/package.mjs` | `2013276b03b2f0270ef783f0b651a406c0e9661fa22edf3ec970d2130e75731c` |
+| `scripts/package.mjs` | `a06e831d8dccd6442fbfff5f073abe3697739065fdbef81bddd256c67e99f12c` |
 | `scripts/fixture.mjs` | `3203efb46824a7a8504e1a9355df202e7b0a883d952c2c894365533d9d1e15b1` |
-| `deploy/install.py` | `ebbf0925baf3c013623f33e38813e28c424bba47816191488cf0760abfb3e538` |
-| `deploy/room.rb` | `7c56ba5bd241a7ed30110e3fb3014ff1f7e64f99611b6f406b87df31c5a34a3e` |
+| `deploy/install.py` | `c05a675f98b98f33c3f06c6bb8c71dd367320c9037d42657f36cfdf34e99f78c` |
+| `deploy/room.rb` | `b2c7d8079c6872ae17c5e44631d9ba7cc0910271b6226a6b6861c4dde75ad0af` |
 | `src/board-contour.ts` | `daf6af43c95acce811fc9307ff2aba17e91643d12379c56a0cc21e090b71dcf0` |
 | `src/die.tsx` | `9cccd4848b339dc69405dfb063a2f618287ed713544fb648d28928e56259483e` |
 | `tests/die.test.ts` | `eb6f2ae4b6714650cc9ef9273212747c88e9b794b5225ac24598139078f9baf2` |
@@ -59,11 +59,11 @@ Die Anwendungsarbeitskopie hat keine eigene Git-Revision. Die SHA-256-Werte beze
 | `content/personalized/modular-openshelf-v1.de.json` | `7a80d04cc16cb7d227190f7d9b78bfdea28a1cec33d2f2bfaee78c15c551124f` |
 | `content/personalized/uniprokit-maxi-v1.de.json` | `652a60024ebc3263a1279401760ba3795a8421f043a861539b68de82e9294058` |
 | `tests/card-sets.test.ts` | `1fcbb3c31e155c9e028e20cc161aaa0b0b533cd124db480be42fb43f518cd71a` |
-| `deploy/update-rooms.py` | `39337719c780511418333f3c1415b4525e10d99d60842c65cb55dcbc3a378002` |
-| `deploy/update-rooms.rb` | `fe0567040fd1577bae6554b38b82448e576adf8239aadb623f192a2e136412b7` |
+| `deploy/update-rooms.py` | `2b5c2fd4d12851f44452bf81c779a7df2679bd34eac38fe65e4c0571523c3c8d` |
+| `deploy/update-rooms.rb` | `fe4bc2c033b0ffa3b4b3186e7b44e9b1b0a598f67387b99760080a8e554b4e44` |
 | `deploy/read-ideas-for-cards.py` | `fa74c0fa3a718a762a0bb6d6a77cdd469569edf363bb28e042d034c03c46bac2` |
-| `tests/update_rooms_test.py` | `c13e2e8ff8955fc84e35c484f361aa392210553eadbebd77aa8249f98bfab51e` |
-| `tests/update_rooms_test.rb` | `32358f057f83acc0328b0277d3d635078a5c187aa04a399e4d91e906d6f0aafe` |
+| `tests/update_rooms_test.py` | `031f1ee8d65ade709b5d8e8418ebef9995dd453b527eb528d0835d2c553dd6bb` |
+| `tests/update_rooms_test.rb` | `8dea444b4f8d7e95c5ae293c32b59a214764b5e2f948b458c4bc01b15fd65da2` |
 | `content/personalized/usb-c-werkzeug-akku-v1.de.json` | `c8f5fc5fe8e2c0afa19225c184169b18c0656ee29945709d56117288d456b1e5` |
 | `content/personalized/kindergarten-laubkompost-v1.de.json` | `b767f9a4323f708c3ca6a8333c285a176533a204189c9d5f0ed349130f6f2405` |
 | `content/personalized/oseg-ideenplattform-v1.de.json` | `d096f75643e73a8b6e77ca3d7fafa9ce1216a0dab0f925a1b23c8d022f155dde` |
@@ -73,9 +73,9 @@ Die Anwendungsarbeitskopie hat keine eigene Git-Revision. Die SHA-256-Werte beze
 | `deploy/update-ideas.py` | `69d783f7a4018f420806fdf766ae33902e23a7aa969f065a935754a35191a2d4` |
 | `tests/update_ideas_test.py` | `97ebd0e0dfc3b1c755ba6d8c7eda1faa09a9f8909f67485b8a1af6a1770f5dfa` |
 | `src/game-storage.ts` | `9373bcf69d6218e23a21cc26f8f7a2910f3deb85eb6b0d707fa68cf5eb22d653` |
-| `src/game-resume.tsx` | `f1aa82fc14b7e694e8e35af7fe9fbbad10326a38827d5461c238674fd3b2219a` |
+| `src/game-resume.tsx` | `23c730d4ba27647557a0db18c7b29f34ccae3da6eebb642a06c8ee07a409151d` |
 | `tests/game-storage.test.ts` | `af2ae1a7c8d54cc15751791c92071cdaa564b716265b488fb96f0ab0db24e3d9` |
-| `tests/games_test.py` | `94a3ab9edf59b38a3a939b2e268fd74828e6b6685a9c0dec159b4f4dd7c9549f` |
+| `tests/games_test.py` | `e41d5bc8d5888587a75eefd492be32e90dbc014f3b037aeb97962810012d1095` |
 
 ## Ausgeführte Prüfungen
 
@@ -83,23 +83,23 @@ Die Anwendungsarbeitskopie hat keine eigene Git-Revision. Die SHA-256-Werte beze
 | --- | --- |
 | `npm run typecheck` | erfolgreich |
 | TypeScript | 66 Tests bestanden, einschließlich Wiederaufnahme, Kartenintegrität, Import und Speicherung |
-| Python | 39 Tests bestanden: neun Ideen-, sieben Spielspeicher-/HTTP-, sieben Installer-, acht Dienstupdate- und acht Raumupdateprüfungen |
+| Python | 40 Tests bestanden: neun Ideen-, sieben Spielspeicher-/HTTP-, sieben Installer-, acht Dienstupdate- und neun Raumupdateprüfungen |
 | Ruby | sechs Tests, 26 Assertions, keine Fehler |
-| Build / Paket | erfolgreich; zwölf statische Dateien, fünf Paketprüfsummen bestätigt; Archiv pilot.15 unverändert |
+| Build / Paket | erfolgreich; zwölf statische Dateien, fünf Paketprüfsummen bestätigt; Archiv pilot.16 unverändert; Speicherinstaller identisch zu pilot.16 |
 | Browser | Spielstart und Nummer, späterer Teilnehmer, Wiederaufnahme in neuer Konferenz mit neuen Kennungen, pausierte Plätze, offene Frage, exakt erhaltener Spielzustand, Sperrung alter Konferenz, Neuladen, unbekannte Nummer und Import 3/4 geprüft |
-| Darstellung | Desktop und Zuordnungsdialog bei 390 Pixeln visuell geprüft; keine horizontale Überbreite im Dialog |
-| Native BBB-Prüfung pilot.16 | noch offen; kein Transfer oder Serverupdate durchgeführt |
+| Darstellung | Neun Layoutfälle: drei Farbschemata × 390/800/1600 Pixel, gleiche Kanten und Breiten, Pfeil und Beschriftung sichtbar, Enter/Leertaste erfolgreich |
+| Native BBB-Prüfung pilot.16 | beide Versionen geladen; Nummer, Speicherung, späterer Client und Wiederaufnahme in neuem Meeting in Beispielraum A geprüft |
 
 ## Paketprüfsummen
 
-Paketverzeichnis: `apps/osh-planspiel/output/releases/0.1.0-pilot.16/`.
+Paketverzeichnis: `apps/osh-planspiel/output/releases/0.1.0-pilot.17/`.
 
 ```text
-069b73881bcefabad7da464f1e80e2691251e6550edb3fd157db44afcaf819e6  install-pilot.py
+5e50685e6d1cb49359c113bd32180b73dc15c3d1c5a42bef20df40eb62bf5f23  install-pilot.py
 6f254860a90e233e80a5bf225dd52e885a4118615d65ff379a4590194e1f9ae3  install-ideas.py
 c438986c92ec322cd5f0579eabd1cc0d0129d99c15d7e8022927fb48459b8bcc  update-ideas.py
-c97723d70e58dfe674d6fca417aad1be607146a6fca5552d93f977e766fdd0a7  update-rooms.py
-01d5df52b6a2288c1d079fba737320286f267dd3f038e94b102e701dea493a49  osh-planspiel-0.1.0-pilot.16.tar.gz
+12be8ea417f7087db5f30f71ae4fbb534da54227ab92c625f0210a08297898eb  update-rooms.py
+145d8831a7a7da95406182aec7bcb4927a847d6e8d25705a9413097d73b2a71d  osh-planspiel-0.1.0-pilot.17.tar.gz
 ```
 
 Der Browserprüfstand verwendet den echten lokalen Speicherdienst mit simulierter BBB-Authentifizierung und simuliertem SDK-Transport. Er ersetzt keine native BBB-Abnahme. Die öffentliche Dokumentation enthält keine rohen Konferenzprotokolle.

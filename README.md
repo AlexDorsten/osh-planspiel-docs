@@ -10,7 +10,7 @@ Das Repository wird unter **AlexDorsten/osh-planspiel-docs** geführt. **Florian
 
 Die maschinenlesbare Zuordnung von Dateien, Urhebern und Lizenzen steht in [`REUSE.toml`](REUSE.toml); die zugehörigen Lizenztexte liegen unter [`LICENSES/`](LICENSES/). [Prüfung und Pflege](CONTRIBUTING.md#lizenzzuordnung-mit-reuse-prüfen).
 
-Öffentliches Dokumentationsrepository für die Planspiel-App in BigBlueButton 4.0. Stand: **19. November 2026**. Aktiviert in beiden Räumen: **0.1.0-pilot.15**. Lokal neu implementiert und geprüft: **pilot.16** mit sechsstelliger Spielnummer, dauerhafter Speicherung und Wiederaufnahme. [Funktion, Bedienung und geplanter Updatepfad](docs/osh-planspiel-spielnummer-2026-11-19.md). pilot.16 ist noch nicht aktiviert. Die gespeicherte Ideensammlung ist vor dem Spiel für alle Konferenzteilnehmenden lesbar. Aktivierung, zwölf HTTPS-Dateien und Leseansicht ohne Präsentationsrecht sind in beiden echten BBB-Räumen geprüft. [Funktion, Rechte und Update](docs/osh-planspiel-ideensammlung-2026-11-19.md). Die Spielleitung kann abwesende Personen pausieren, Rückkehrende wieder aufnehmen und neue Personen im laufenden Spiel hinzufügen. Diese Funktionen wurden zusätzlich zu den lokalen Prüfungen nativ in beiden BBB-Räumen geprüft, einschließlich Teamübernahme, Phasenwechsel und Wiederherstellung nach Neuladen. [Prüfumfang und verbleibende Grenzen](docs/osh-planspiel-teilnehmerwechsel-2026-11-19.md#native-bbb-prüfung-am-19-november-2026).
+Öffentliches Dokumentationsrepository für die Planspiel-App in BigBlueButton 4.0. Stand: **19. November 2026** · pilot.16 wurde in beiden Räumen aktiviert. Nummernvergabe, Speicherung und Wiederaufnahme wurden in einer echten BBB-Konferenz geprüft; im zweiten Raum wurde die geladene Version bestätigt. **pilot.17 ist in beiden Räumen aktiviert; Zentrierung, Klappanzeige und Nummerneingabe wurden in einer frischen BBB-Konferenz geprüft.** [Spielnummer, Bedienung, Live-Prüfung und Oberflächenkorrektur](docs/osh-planspiel-spielnummer-2026-11-19.md). Die [Ideensammlung](docs/osh-planspiel-ideensammlung-2026-11-19.md) ist vor dem Start für alle Konferenzmitglieder lesbar. Die [Teilnehmerverwaltung](docs/osh-planspiel-teilnehmerwechsel-2026-11-19.md) ermöglicht Pausieren, Rückkehr und spätere Aufnahme im laufenden Spiel.
 
 ## Einstieg
 
@@ -23,7 +23,7 @@ Die maschinenlesbare Zuordnung von Dateien, Urhebern und Lizenzen steht in [`REU
 | Online-Spiel vorbereiten und spielen | [Bedienung und Spielregeln](docs/osh-planspiel-bedienungsanleitung-online.md) · [PDF, Stand pilot.12](pdf/OSH-Planspiel_Bedienungsanleitung_Online_v0.1.0-pilot.12.pdf) |
 | Installation und Updates durchführen | [Aktueller Ablauf im How-to](docs/osh-planspiel-implementierung-howto.md#11-in-bbb-einbinden-und-aktualisieren) |
 | Individuelle Kartensets nutzen und aktivieren | [Vier neue 87er-Sets und gemeinsames Raumupdate](docs/osh-planspiel-update-vier-ideen-2026-11-10.md) |
-| Spielnummer und spätere Fortsetzung (pilot.16 vorbereitet) | [Speichern, Fortsetzen und Import](docs/osh-planspiel-spielnummer-2026-11-19.md) |
+| Spielnummer und spätere Fortsetzung | [Speichern, Fortsetzen und Import](docs/osh-planspiel-spielnummer-2026-11-19.md) |
 | Ideen vor dem Spiel gemeinsam ansehen | [Ideensammlung pilot.15: Umsetzung und Prüfungen](docs/osh-planspiel-ideensammlung-2026-11-19.md) |
 | Ideen anlegen, dauerhaft speichern und aktualisieren | [Update pilot.11](docs/osh-planspiel-update-ideen-2026-11-07.md) |
 | Aktualisierte Spielpläne drucken | [Drei Spielpläne als A3-PDF v0.2](pdf/OSH-Planspiel_Spielplaene_v0.2.pdf) |
@@ -35,7 +35,7 @@ Die maschinenlesbare Zuordnung von Dateien, Urhebern und Lizenzen steht in [`REU
 
 ## Technischer Überblick
 
-Die App verwendet TypeScript, React und das BBB-Plugin-SDK 1.0.0-beta.3. Statische Dateien werden auf dem vorhandenen BBB-Server ausgeliefert; native BBB-Datenkanäle synchronisieren die Spielereignisse. Für die Ideenverwaltung läuft ein kleiner lokaler Speicherdienst auf demselben BBB-Server; die Ideen werden je Raum in einer portierbaren JSON-Datei aufbewahrt. Ein zusätzlicher Rechner wird nicht benötigt.
+Die App verwendet TypeScript, React und das BBB-Plugin-SDK 1.0.0-beta.3. Statische Dateien werden auf dem vorhandenen BBB-Server ausgeliefert; native BBB-Datenkanäle synchronisieren die Spielereignisse. Der lokale Speicherdienst auf demselben BBB-Server hält die Ideenvorlagen je Raum in einer JSON-Datei und Spielstände mit sechsstelliger Nummer in SQLite. Ein zusätzlicher Rechner wird nicht benötigt.
 
 Es gibt 1–6 Spielplätze einschließlich pausierter Personen. Ab vier Personen sind die vereinbarten Teamaufteilungen möglich. Die aktive Person bedient ihren Zug; die BBB-Präsentatorrolle bleibt bei der Spielleitung. Alle mitspielenden Figuren warten am Phasenende aufeinander; vollständig pausierte Figuren blockieren das gemeinsame Fazit und den Phasenwechsel nicht.
 

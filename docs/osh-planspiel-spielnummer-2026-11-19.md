@@ -1,6 +1,6 @@
 # Spielnummer, Speichern und Fortsetzen
 
-Stand: **19. November 2026** · Umsetzung von [Issue #20](https://github.com/AlexDorsten/osh-planspiel-docs/issues/20) in **0.1.0-pilot.16**. Lokal implementiert, automatisiert und im Browserprüfstand geprüft. **Noch nicht auf dem BBB-Server aktiviert oder nativ abgenommen.** Dort bleibt pilot.15 aktiv.
+Stand: **19. November 2026** · pilot.16 wurde in beiden Räumen aktiviert. Nummernvergabe, Speicherung und Wiederaufnahme wurden in einer echten BBB-Konferenz geprüft; im zweiten Raum wurde die geladene Version bestätigt. **pilot.17 ist in beiden Räumen aktiviert; Zentrierung, Klappanzeige und Nummerneingabe wurden in einer frischen BBB-Konferenz geprüft.** Umsetzung von [Issue #20](https://github.com/AlexDorsten/osh-planspiel-docs/issues/20).
 
 ## Bedienung ab pilot.16
 
@@ -11,10 +11,12 @@ Die verbundene Spielleitung speichert bestätigte BBB-Aktionen automatisch auf d
 Zum Fortsetzen in einer späteren Konferenz:
 
 1. Im **selben Konferenzraum** mit BBB-Präsentationsrecht die App öffnen.
-2. **Spiel fortsetzen oder Datei importieren** aufklappen, Nummer eingeben und **Spielstand laden** wählen.
+2. **Vor dem Spielstart**, oberhalb von „Euer Planspiel vorbereiten“, **Spiel fortsetzen oder Datei importieren** aufklappen, Nummer eingeben und **Spielstand laden** wählen. Ab pilot.17 kennzeichnen „Öffnen“ und ein Pfeil den Schalter.
 3. Idee, Phase und Zeitpunkt der Speicherung prüfen.
 4. Die gespeicherten Spielplätze den aktuell Anwesenden zuordnen. Eine Person kann nur einen Platz belegen; mindestens eine muss zugeordnet sein. Eindeutige Namensübereinstimmungen sind Vorschläge und werden vor dem Fortsetzen bestätigt.
 5. **Zuordnung bestätigen und fortsetzen** wählen. Nicht zugeordnete Plätze pausieren; sie können später unter „Mitspielende“ wieder besetzt werden.
+
+Die Eingabe ist nur für die Spielleitung mit Präsentationsrecht sichtbar und nur solange in dieser Konferenz noch keine Partie läuft. Für eine andere Partie eine neue Konferenz im selben Raum beginnen; bloßes Neuladen beendet eine laufende Partie nicht.
 
 Namen, Teams, Fortschritt, Kartenreihenfolge, offene Frage, Würfelwert, Teamrotation und gespeicherte Fazits bleiben erhalten. Während eines laufenden Phasenfazits warten wieder aktivierte Figuren am Phasenende, entsprechend den bestehenden Rückkehrregeln. Eine unbekannte Nummer verändert die laufende Vorbereitung nicht. Hat sich der vorgemerkte Stand inzwischen geändert, muss er erneut geladen werden.
 
@@ -48,10 +50,30 @@ Pro Konferenz gibt es weiterhin eine Partie. Eine andere Partie wird in einer ne
 - Im Browserprüfstand: Startnummer und Speicherung; später hinzukommender Teilnehmer; offene Frage im Teamspiel; Fortsetzen in einer zweiten Konferenz mit neuen BBB-Kennungen; Pausierung nicht zugeordneter Plätze; gleiche Nummer und exakt gleicher Fortschritt, Würfelwert, Kartenreihenfolge und offene Karte; Sperrung der alten Konferenz; Neuladen; unbekannte Nummer ohne Spielstart; Importformate 3/4 mit neuer Nummer; Darstellung und Zuordnung bei 390 Pixeln.
 - Build, Paketinhalt und fünf Paketprüfsummen geprüft. [Quellen und Prüfsummen](quellstand-und-pruefungen.md).
 
-Der Browserprüfstand verwendet den echten Speicherdienst mit simulierter BBB-Authentifizierung und simuliertem SDK-Transport. Eine native Prüfung in beiden echten Räumen folgt erst nach gesonderter Aktivierung. Insbesondere Konferenzneubeginn, Rollenwechsel, Dienstunterbrechung und das Zusammenspiel mit BBB-Medienfunktionen sind für pilot.16 noch nativ offen.
+Der Browserprüfstand verwendet den echten Speicherdienst mit simulierter BBB-Authentifizierung und simuliertem SDK-Transport. Die anschließende native Prüfung ist unten gesondert dokumentiert.
 
 ## Aktivierung und Rückweg
 
-Das vorbereitete Paket aktualisiert den Dienst von pilot.15 auf pilot.16 und anschließend beide Raumverweise. Die vorhandene Konfiguration, Ideen und Spielstände werden nicht überschrieben. Das Nginx-Limit für diese Route steigt von 20 auf 512 KiB, damit vollständige Spielstände mit sechs Fazits passen; Ideenoperationen behalten im Dienst ihre bisherige Grenze. Nginx wird vor dem Neuladen geprüft. Nur der Speicherdienst wird neu gestartet; Nginx wird neu geladen. Laufende BBB-Konferenzen werden nicht beendet und laden das neue Plugin erst beim nächsten Konferenzbeginn.
+Das am 19. November aktivierte pilot.16-Paket aktualisiert den Dienst von pilot.15 auf pilot.16 und anschließend beide Raumverweise. Die vorhandene Konfiguration, Ideen und Spielstände werden nicht überschrieben. Das Nginx-Limit für diese Route steigt von 20 auf 512 KiB, damit vollständige Spielstände mit sechs Fazits passen; Ideenoperationen behalten im Dienst ihre bisherige Grenze. Nginx wird vor dem Neuladen geprüft. Nur der Speicherdienst wird neu gestartet; Nginx wird neu geladen. Laufende BBB-Konferenzen werden nicht beendet und laden das neue Plugin erst beim nächsten Konferenzbeginn.
 
-Der Dienstupdater prüft den bekannten Vorgänger und stellt bei Fehlern Unit und Proxy samt vorherigem Dienst wieder her. Der reguläre Rückweg setzt die Raumverweise und den Dienst auf pilot.15 zurück. Die neue SQLite-Datei bleibt erhalten; pilot.15 kann sie nicht nutzen. Vor einer Rücknahme aktive pilot.16-Partien exportieren und ausstehende Speicherbestätigungen abwarten. Ein kompletter Server- oder Datenbankverlust erfordert eine Datensicherung; die Nummer allein ersetzt sie nicht.
+Der Dienstupdater prüft den bekannten Vorgänger und stellt bei Fehlern Unit und Proxy samt vorherigem Dienst wieder her. Der Rückweg des pilot.16-Pakets setzt die Raumverweise und den Dienst auf pilot.15 zurück. Die neue SQLite-Datei bleibt erhalten; pilot.15 kann sie nicht nutzen. Vor einer Rücknahme aktive pilot.16-Partien exportieren und ausstehende Speicherbestätigungen abwarten. Ein kompletter Server- oder Datenbankverlust erfordert eine Datensicherung; die Nummer allein ersetzt sie nicht.
+
+## Native BBB-Prüfung am 19. November 2026
+
+Beide Raumverweise, der aktive Speicherdienst und alle zwölf über HTTPS ausgelieferten Dateien wurden geprüft. Der Dienst meldet `six-digit-number-v1`; beim pilot.16-Update wurde nur dieser Dienst neu gestartet und Nginx neu geladen. Die vorhandenen Ideen wurden vom Updater nicht verändert.
+
+In Beispielraum A wurde eine klar gekennzeichnete Testpartie gestartet und ihre sechsstellige Nummer samt Speicherbestätigung geprüft. Ein später beigetretener Client ohne Präsentationsrecht erhielt exakt denselben Spielstand und keine fremden Zugknöpfe. Nach regulärem Austritt aller Testclients und automatischem Ende der leeren Konferenz wurde dieselbe Partie in einer neuen Konferenz per Nummer geladen, vor einem neuen Spielstart.
+
+Der gespeicherte Platz wurde einer neuen BBB-Kennung zugeordnet. Die Spielnummer blieb gleich, die Fortsetzungsgeneration stieg von 1 auf 2. Exportvergleiche bestätigen identische Phase, Figuren, Zug, Würfelwert, offenes Gespräch, offene Karte, Kartenreihenfolge, abgelegte Karten, Fazits sowie Idee und Teamaufteilung. Der eigene Zug war anschließend bedienbar und die Speicherung bestätigt.
+
+In Beispielraum B war eine andere Person anwesend. Dort wurde ausschließlich das Laden von pilot.16 bestätigt. Alle eigenen Testclients sind regulär ausgetreten; keine Konferenz wurde für andere beendet. Die klar gekennzeichnete Testpartie bleibt gespeichert, Ideenvorlagen wurden nicht bearbeitet.
+
+Noch offen sind die vollständige Wiederaufnahmeprüfung im zweiten Raum, kontrollierter Präsentatorwechsel, erzwungener Dienstausfall, konkurrierende Fortsetzung und Dateiimport in echtem BBB. Diese Fälle sind teilweise lokal geprüft; eine allgemeine Abnahme von Audio, Video oder Aufzeichnung ist damit nicht verbunden.
+
+## Oberflächenkorrektur pilot.17
+
+Die Fortsetzungsleiste stand links, obwohl die Vorbereitungskarte zentriert war. Ursache war eine allgemeinere `details`-Regel mit seitlichem Abstand null, die den automatischen Außenabstand überlagerte. Beide Karten erhalten jetzt dieselbe spezifische Breiten- und Zentrierungsregel. Der von der BBB-Umgebung ausgeblendete Standardmarker wird durch einen eigenen sichtbaren Pfeil und „Öffnen“ beziehungsweise „Schließen“ ergänzt. Die ganze Überschrift bleibt klickbar; native Tastaturbedienung und ein sichtbarer Fokus bleiben erhalten.
+
+Lokal geprüft: drei Farbschemata bei 390, 800 und 1600 Pixeln, auch mit ausgeblendeten Browsermarkern. In allen neun Fällen stimmen linke Kante und Breite beider Karten überein; kein horizontaler Überlauf, Pfeil sichtbar, Öffnen mit Enter und Schließen mit Leertaste erfolgreich. Typprüfung, 66 TypeScript-, 40 Python- und sechs Ruby-Tests (26 Assertions), Build und Paketprüfsummen bestanden. Der HTTP-Grenzwerttest sendet die zu große Längenangabe ohne unnötigen Request-Body, damit die frühe Ablehnung nicht sporadisch einen Broken-Pipe-Fehler im Testclient auslöst.
+
+pilot.17 wurde für beide Räume aktiviert. Alle zwölf HTTPS-Dateien stimmen mit dem Paket überein. In einer frischen Konferenz von Beispielraum A sind Zentrierung, Pfeil, „Öffnen/Schließen“, Klick und Tastaturbedienung nativ bestätigt; eine vorhandene Testpartie ließ sich vor Spielbeginn als Vorschau laden. Dabei wurde keine Partie gestartet oder übernommen. Der Dienst behielt seinen bisherigen Prozess und Startzeitpunkt. Der Updater verlangt den unveränderten pilot.16-Speicherdienst und ändert nur die statischen Plugin-Dateien sowie beide Raumverweise. Kein Dienstneustart und kein Nginx-Neuladen. Auch der Rückweg zu pilot.16 lässt Speicherdienst, Ideen und Spielstände bestehen. Die bereits veröffentlichten pilot.16-Dateien bleiben bytegleich.

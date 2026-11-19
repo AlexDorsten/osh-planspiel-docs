@@ -2,12 +2,20 @@
 
 Dieses Changelog unterscheidet Änderungen der Dokumentation von App-Releases. Der Eintrag einer geplanten Funktion bedeutet keine Auslieferung. Historische Einträge wurden am 6. November 2026 aus den vorhandenen Änderungs- und Prüfunterlagen zusammengestellt.
 
-## 2026-11-19 – Spielnummer und Fortsetzen vorbereitet (pilot.16)
+## 2026-11-19 – Fortsetzungseingang sichtbar und zentriert (pilot.17 aktiviert)
+
+- Fortsetzungsleiste und Vorbereitungskarte gemeinsam zentriert; spezifische CSS-Regel korrigiert die überlagernde `details`-Formatierung.
+- Eigener Pfeil, „Öffnen/Schließen“, Klick auf die gesamte Überschrift und sichtbarer Tastaturfokus.
+- Neun Browserfälle über drei Breiten und Farbschemata bestanden; 66 TypeScript-, 40 Python- und sechs Ruby-Tests erfolgreich.
+- Für beide Räume aktiviert, zwölf HTTPS-Dateien bestätigt. Zentrierung, Klappanzeige, Tastatur und Laden einer vorhandenen Testspiel-Vorschau vor Spielbeginn in Beispielraum A nativ geprüft. Update und Rückweg erhalten den pilot.16-Speicherdienst ohne Neustart oder Nginx-Neuladen.
+
+## App 0.1.0-pilot.16 – aktiviert und gezielt nativ geprüft am 2026-11-19
 
 - Eindeutige sechsstellige Nummer ab Spielstart, automatische Speicherung und Wiederaufnahme in späteren Konferenzen desselben Raums; Umsetzung von Issue #20.
 - Bestehende Plätze neuen BBB-Kennungen zuordnen, abwesende Plätze pausieren und veraltete Konferenzen gegen weitere Speicherung sperren.
 - JSON-Import 3/4 als Kopie mit neuer Nummer, Exportformat 4, SQLite-Speicherung im bestehenden Dienst, Protokoll 5 mit kleinen Startstandreferenzen.
-- 66 TypeScript-, 39 Python- und sechs Ruby-Tests (26 Assertions), Typprüfung, Browserprüfung und Paket erfolgreich. Noch keine Aktivierung oder native Prüfung von pilot.16; installiert bleibt pilot.15.
+- 66 TypeScript-, 39 Python- und sechs Ruby-Tests (26 Assertions), Typprüfung, Browserprüfung und Paket erfolgreich. Anschließend für beide Räume aktiviert; zwölf HTTPS-Dateien und Speicherdienst bestätigt.
+- Native Prüfung: neue Nummer, bestätigte Speicherung, späterer Client mit identischem Export und Fortsetzen nach Konferenzneubeginn mit neuer BBB-Kennung bei exakt gleichem Fortschritt. Zweiter Raum: Versionsladung bestätigt, wegen anderer anwesender Person keine Spieländerung.
 - [Bedienung, Technik, Prüfungen und Update](docs/osh-planspiel-spielnummer-2026-11-19.md).
 
 ## App 0.1.0-pilot.15 – aktiviert und nativ geprüft am 2026-11-19

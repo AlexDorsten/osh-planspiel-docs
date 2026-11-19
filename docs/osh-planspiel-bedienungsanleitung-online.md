@@ -2,11 +2,11 @@
 
 **Bedienungsanleitung und Spielregeln**
 
-Online-Version **0.1.0-pilot.15** · Stand: 19.11.2026 · in beiden Räumen aktiviert; die Ideensammlung ohne Präsentationsrecht ist nativ geprüft. Die Teilnehmerfunktionen wurden zuvor mit pilot.14 nativ geprüft ([Prüfumfang](osh-planspiel-teilnehmerwechsel-2026-11-19.md#native-bbb-prüfung-am-19-november-2026)).
+Online-Version **0.1.0-pilot.17** · Stand: 19.11.2026 · in beiden Räumen aktiviert. Spielnummer und Wiederaufnahme sind gezielt nativ geprüft. [Prüfumfang](osh-planspiel-spielnummer-2026-11-19.md#native-bbb-prüfung-am-19-november-2026).
 
 Neu in pilot.15: Alle können vor dem Start die gespeicherten Ideen des Raums ansehen. [Umsetzung, Aktivierung und Live-Prüfung](osh-planspiel-ideensammlung-2026-11-19.md#native-bbb-prüfung-am-19-november-2026).
 
-> **Vorbereitet, noch nicht aktiv:** pilot.16 ergänzt sechsstellige Spielnummern, automatische Speicherung, Fortsetzen im selben Raum und Import als Kopie. [Neue Bedienung, Technik und Prüfungen](osh-planspiel-spielnummer-2026-11-19.md). Diese Anleitung beschreibt im Übrigen den aktivierten Stand pilot.15.
+> pilot.17 zentriert die Fortsetzungsleiste und kennzeichnet sie mit Pfeil sowie „Öffnen/Schließen“. Für beide Räume aktiviert und in einer frischen BBB-Konferenz geprüft.
 
 ## Gemeinsam eine Idee durchspielen
 
@@ -26,6 +26,12 @@ Das Spiel läuft im Präsentationsbereich von BigBlueButton (BBB). Ihr sprecht �
 4. Alle warten am Phasenende. Die Spielleitung speichert euer Fazit und beginnt die nächste Phase. Zum Schluss die Ergebnisse exportieren.
 
 <!-- pagebreak -->
+
+## Ein gespeichertes Spiel fortsetzen
+
+**Vor dem Spielstart** öffnet die Spielleitung mit BBB-Präsentationsrecht den Bereich **„Spiel fortsetzen oder Datei importieren“ oberhalb von „Euer Planspiel vorbereiten“**. Dort die sechsstellige Nummer eingeben und **„Spielstand laden“** wählen. Idee und Speicherzeit prüfen, die gespeicherten Spielplätze den Anwesenden zuordnen und **„Zuordnung bestätigen und fortsetzen“** anklicken. Fehlende Personen pausieren automatisch. Ab pilot.17 zeigen „Öffnen/Schließen“ und ein Pfeil den Klappzustand.
+
+Das funktioniert in einer **neuen Konferenz desselben Raums**. Läuft bereits eine Partie, erscheint diese Vorbereitung nicht; bloßes Neuladen startet keine neue Konferenz. Ohne Präsentationsrecht ist die Eingabe nicht sichtbar.
 
 ## Ideen vor dem Spiel gemeinsam ansehen
 
@@ -191,7 +197,9 @@ Zu Beginn jeder neuen Phase stehen alle Figuren wieder an der gewählten Startpo
 
 **Fazits exportieren** lädt eine Markdown-Datei mit Idee, Namen, Figuren und Fazits herunter. **Spielstand exportieren** lädt den aktuellen Zustand als JSON-Datei herunter. Beides können alle Personen bedienen.
 
-**Exportiert vor dem Ende der BBB-Konferenz.** Der gemeinsame Spielstand gehört zur aktuellen Konferenz. Ein Neuladen innerhalb derselben laufenden Konferenz stellt bestätigte Aktionen wieder her. Ein noch nicht gespeicherter Fazitentwurf kann dabei verloren gehen. Ein Export lässt sich in dieser Fassung noch nicht wieder importieren; er setzt kein neues Spiel fort. Für eine neue Partie wird eine neue BBB-Konferenz benötigt.
+Beim Start erhält die Partie eine sechsstellige Nummer. Die verbundene Spielleitung speichert bestätigte Aktionen automatisch. **Vor dem Verlassen „Auf dem Server gespeichert“ abwarten und die Nummer notieren.** Ein zusätzlicher Export sichert eine Kopie. Noch nicht bestätigte Fazitentwürfe bleiben lokal.
+
+In einer neuen Konferenz desselben Raums lässt sich das Original per Nummer fortsetzen. Eine JSON-Datei (Format 3 oder 4, höchstens 512 KiB) wird im selben Eingangsbereich als Kopie mit neuer Nummer importiert. Ein Neuladen innerhalb derselben laufenden Konferenz stellt bestätigte Aktionen wieder her. Während eine Aktion noch auf BBB-Bestätigung wartet, ist der Export kurz gesperrt.
 
 ### Wenn etwas nicht wie erwartet aussieht
 
