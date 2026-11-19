@@ -6,6 +6,8 @@ Online-Version **0.1.0-pilot.15** · Stand: 19.11.2026 · in beiden Räumen akti
 
 Neu in pilot.15: Alle können vor dem Start die gespeicherten Ideen des Raums ansehen. [Umsetzung, Aktivierung und Live-Prüfung](osh-planspiel-ideensammlung-2026-11-19.md#native-bbb-prüfung-am-19-november-2026).
 
+> **Vorbereitet, noch nicht aktiv:** pilot.16 ergänzt sechsstellige Spielnummern, automatische Speicherung, Fortsetzen im selben Raum und Import als Kopie. [Neue Bedienung, Technik und Prüfungen](osh-planspiel-spielnummer-2026-11-19.md). Diese Anleitung beschreibt im Übrigen den aktivierten Stand pilot.15.
+
 ## Gemeinsam eine Idee durchspielen
 
 Ihr betrachtet eine Idee für offene Hardware aus unterschiedlichen Blickwinkeln und entlang ihres Lebenszyklus. Ziel dieser Besprechungsfassung sind **sechs gemeinsam formulierte Fazits**. Es gibt derzeit keine automatische Punktewertung und keine Siegerermittlung.

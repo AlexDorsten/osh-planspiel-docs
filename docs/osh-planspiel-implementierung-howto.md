@@ -2,9 +2,11 @@
 
 > Betriebsangaben sind anonymisierte Beispiele. [Platzhalter und Übertragung auf eine eigene Instanz](datenschutz-und-betriebsbeispiele.md) vor der Ausführung beachten.
 
-Stand: **19. November 2026** · Quell- und Installationsstand: **0.1.0-pilot.15** (beide Räume aktiviert, Ideensammlung nativ geprüft; Teilnehmerfunktionen zuvor mit pilot.14 geprüft) · Ereignisprotokoll: **4** (Historien mit Protokoll 2/3 lesbar). [Live-Prüfumfang und Grenzen](osh-planspiel-teilnehmerwechsel-2026-11-19.md#native-bbb-prüfung-am-19-november-2026).
+Stand: **19. November 2026** · Beschriebener Installationsstand: **0.1.0-pilot.15** (beide Räume aktiviert, Ideensammlung nativ geprüft; Teilnehmerfunktionen zuvor mit pilot.14 geprüft) · Ereignisprotokoll: **4** (Historien mit Protokoll 2/3 lesbar). [Live-Prüfumfang und Grenzen](osh-planspiel-teilnehmerwechsel-2026-11-19.md#native-bbb-prüfung-am-19-november-2026).
 
 Dieses How-to führt durch den vorhandenen Quellcode: lokal bauen, einen gemeinsamen Spielzug nachvollziehen, Änderungen implementieren, prüfen und als BBB-Plugin ausliefern. Es setzt Grundkenntnisse in TypeScript, React und Terminalbefehlen voraus. Das Dokumentationsrepository enthält diese Anleitung; für die Befehle wird zusätzlich die Arbeitskopie des Anwendungsprojekts mit `apps/osh-planspiel/` benötigt.
+
+> **Vorbereitet, noch nicht aktiv:** pilot.16 ergänzt sechsstellige Spielnummern, automatische Speicherung, Fortsetzen im selben Raum und Import als Kopie. [Neue Bedienung, Technik und Prüfungen](osh-planspiel-spielnummer-2026-11-19.md). Diese Anleitung beschreibt im Übrigen den aktivierten Stand pilot.15.
 
 ## 1. Was wird implementiert?
 

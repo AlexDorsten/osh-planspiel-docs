@@ -2,6 +2,14 @@
 
 Dieses Changelog unterscheidet Änderungen der Dokumentation von App-Releases. Der Eintrag einer geplanten Funktion bedeutet keine Auslieferung. Historische Einträge wurden am 6. November 2026 aus den vorhandenen Änderungs- und Prüfunterlagen zusammengestellt.
 
+## 2026-11-19 – Spielnummer und Fortsetzen vorbereitet (pilot.16)
+
+- Eindeutige sechsstellige Nummer ab Spielstart, automatische Speicherung und Wiederaufnahme in späteren Konferenzen desselben Raums; Umsetzung von Issue #20.
+- Bestehende Plätze neuen BBB-Kennungen zuordnen, abwesende Plätze pausieren und veraltete Konferenzen gegen weitere Speicherung sperren.
+- JSON-Import 3/4 als Kopie mit neuer Nummer, Exportformat 4, SQLite-Speicherung im bestehenden Dienst, Protokoll 5 mit kleinen Startstandreferenzen.
+- 66 TypeScript-, 39 Python- und sechs Ruby-Tests (26 Assertions), Typprüfung, Browserprüfung und Paket erfolgreich. Noch keine Aktivierung oder native Prüfung von pilot.16; installiert bleibt pilot.15.
+- [Bedienung, Technik, Prüfungen und Update](docs/osh-planspiel-spielnummer-2026-11-19.md).
+
 ## App 0.1.0-pilot.15 – aktiviert und nativ geprüft am 2026-11-19
 
 - [Issue #19](https://github.com/AlexDorsten/osh-planspiel-docs/issues/19): Alle angemeldeten Konferenzmitglieder können vor dem Spiel die gespeicherten Ideen ihres Raums mit Titel und vollständiger Beschreibung ansehen. Auswahl je Person unabhängig; Bearbeiten, Löschen und Spielstart bleiben bei der Spielleitung.

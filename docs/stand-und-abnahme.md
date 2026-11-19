@@ -1,8 +1,10 @@
 # Aktueller Stand und Abnahme
 
-Stand: **19. November 2026** · Quell- und Installationsstand beider Räume **0.1.0-pilot.15**, Ideensammlung nativ geprüft; Teilnehmerfunktionen zuvor mit pilot.14 nativ geprüft · SDK **1.0.0-beta.3** · Ereignisprotokoll **4**, Historien mit Protokoll 2/3 lesbar; JSON-Exportformat 3. Dies ist eine gezielte Funktionsprüfung, keine vollständige Abnahme aller Spielformen und BBB-Medienfunktionen.
+Stand: **19. November 2026** · Quellstand **0.1.0-pilot.16**, lokal geprüft; Installationsstand beider Räume weiterhin **0.1.0-pilot.15**, Ideensammlung nativ geprüft; Teilnehmerfunktionen zuvor mit pilot.14 nativ geprüft · SDK **1.0.0-beta.3** · pilot.16: Ereignisprotokoll **5**, Historien mit Protokoll 2/3/4 lesbar; JSON-Exportformat 4. Dies ist eine gezielte Funktionsprüfung, keine vollständige Abnahme aller Spielformen und BBB-Medienfunktionen.
 
 ## Implementiert
+
+- Neu in pilot.16, noch nicht aktiviert: sechsstellige Spielnummer, dauerhafter Spielspeicher, Fortsetzen im selben Raum mit neuer Teilnehmerzuordnung, Import 3/4 als neue Kopie. [Details und Grenzen](osh-planspiel-spielnummer-2026-11-19.md).
 
 - Alternative Original-/Individualauswahl; sechs Sets: zwei unveränderte mit je 47 und vier neue mit je 87 phasenbezogenen Fragen, gemeinsamer Set-Kennung und Wiederherstellung beim späteren Beitritt.
 
@@ -24,6 +26,7 @@ Stand: **19. November 2026** · Quell- und Installationsstand beider Räume **0.
 
 | Ebene | Nachweis |
 | --- | --- |
+| Spielnummer pilot.16, lokal | 66 TypeScript-, 39 Python- und sechs Ruby-Tests, Typprüfung, Build/Paket und Browserprüfung mit zwei Konferenzen, neuen Kennungen, Import und schmaler Ansicht bestanden. [Details](osh-planspiel-spielnummer-2026-11-19.md). |
 | Aktivierung und native Ideensammlung pilot.15 | Beide Raumverweise und zwölf HTTPS-Dateien bestätigt; ausschließlich Ideen-Dienst neu gestartet. Teilnehmer ohne Präsentationsrecht sehen Titel und Beschreibungen in beiden echten Räumen. Gespeicherte Änderungen, Entwurfsschutz, Raumtrennung, Löschen, Neuladen und manuelles Aktualisieren geprüft; Testidee entfernt, ursprüngliche Inhalte per Hashvergleich erhalten. [Prüfumfang](osh-planspiel-ideensammlung-2026-11-19.md#native-bbb-prüfung-am-19-november-2026). |
 | Ideensammlung pilot.15, am 19. November | Typprüfung, 59 TypeScript-, 31 Python- und sechs Ruby-Tests (26 Assertions), Build/Paket und fünf Paketprüfsummen erfolgreich. Mehrere Browserclients: gespeicherte Änderungen, späterer Beitritt, unabhängige Auswahl, Löschen, leere Sammlung, Neuladen, getrennte Räume, Rollenwechsel, Fehlerfälle, Spielstart und 390-Pixel-Ansicht geprüft. [Details und Grenzen](osh-planspiel-ideensammlung-2026-11-19.md). |
 | Aktivierung pilot.14, am 19. November | Beide Raumverweise bestätigt, alle zwölf HTTPS-Dateien identisch mit dem Release; pilot.14 in beiden echten Konferenzen geladen. Ideen unverändert, kein Dienstneustart. |
@@ -44,6 +47,8 @@ Die historische pilot.5-Partie wurde von den vorhandenen Teilnehmenden bedient u
 
 ## Noch live abzunehmen
 
+pilot.16 ist noch nicht aktiviert: Nummernvergabe, Speicherung, Konferenzneubeginn und Wiederaufnahme sowie Rollenwechsel und Fehlerfälle sind nach Aktivierung in beiden echten Räumen zu prüfen.
+
 pilot.15 ist aktiviert und die Leseansicht in beiden Räumen nativ geprüft. Späterer Beitritt, gespeicherte Änderungen, Raumtrennung und Neuladen sind bestätigt. Kontrollierter Präsentatorwechsel mit geöffneter Bibliothek, absichtlich verweigerter Zugriff, Dienstfehler und leere Sammlung bleiben für diese Funktion nativ offen; diese Fälle sind lokal geprüft. [Ablauf und Rückweg](osh-planspiel-ideensammlung-2026-11-19.md#aktivierung-und-rückweg).
 
 pilot.14 wurde zuvor für beide Räume aktiviert und dort geladen; der aktuelle Installationsstand ist pilot.15. Persönliche 2D-/3D-Ansichten, eigene Züge, Teamübernahme und die wichtigsten Teilnehmerwechsel sind nativ geprüft. [Gemeinsames Update und Rückweg zu pilot.12](osh-planspiel-update-vier-ideen-2026-11-10.md). Die folgenden erweiterten Abnahmefälle bleiben offen:
@@ -60,7 +65,7 @@ Anlegen, Speichern, Wiederladen, Löschen und Raumtrennung der Ideenverwaltung s
 
 ## Grenzen und fachlich offene Punkte
 
-Ein laufendes Spiel kann nicht in eine neue Konferenz importiert werden. Für den laufenden Spielstand gibt es keine dauerhafte Speicherung über das Meetingende hinweg. Die separat gespeicherten Ideenvorlagen bleiben dagegen in der JSON-Datei erhalten; ihre Sicherung gehört zur Serveradministration. Fazit-Entwürfe sind bis zum Speichern lokal. Münzwertung, automatisches Neumischen und automatische Abschlussfragen sind nicht implementiert. Die Startposition und die endgültige redaktionelle Auswahl des Kartenstapels sind offen; bei Originalkarten wird die Verwendung aller 87 Kartenpositionen ausdrücklich gewählt. Alternativ stehen zwei unveränderte individuelle Sets mit je 47 Fragen und vier zusätzliche Sets mit je 87 Fragen zur Verfügung.
+Im aktivierten pilot.15 bleibt ein laufendes Spiel auf die Konferenz beschränkt. pilot.16 ergänzt dauerhafte Speicherung, Fortsetzen per Nummer im selben Raum und Dateiimport als Kopie; diese Funktionen sind noch nicht live verfügbar. Die separat gespeicherten Ideenvorlagen bleiben dagegen in der JSON-Datei erhalten; ihre Sicherung gehört zur Serveradministration. Fazit-Entwürfe sind bis zum Speichern lokal. Münzwertung, automatisches Neumischen und automatische Abschlussfragen sind nicht implementiert. Die Startposition und die endgültige redaktionelle Auswahl des Kartenstapels sind offen; bei Originalkarten wird die Verwendung aller 87 Kartenpositionen ausdrücklich gewählt. Alternativ stehen zwei unveränderte individuelle Sets mit je 47 Fragen und vier zusätzliche Sets mit je 87 Fragen zur Verfügung.
 
 Die [Würfelanimation](wuerfelanimation.md) liegt als Entwurf vor. Ihre Integration ist keine bereits ausgelieferte Funktion.
 
