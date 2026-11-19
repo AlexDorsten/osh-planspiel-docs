@@ -68,7 +68,7 @@ Der gespeicherte Platz wurde einer neuen BBB-Kennung zugeordnet. Die Spielnummer
 
 In Beispielraum B war eine andere Person anwesend. Dort wurde ausschließlich das Laden von pilot.16 bestätigt. Alle eigenen Testclients sind regulär ausgetreten; keine Konferenz wurde für andere beendet. Die klar gekennzeichnete Testpartie bleibt gespeichert, Ideenvorlagen wurden nicht bearbeitet.
 
-Noch offen sind die vollständige Wiederaufnahmeprüfung im zweiten Raum, kontrollierter Präsentatorwechsel, erzwungener Dienstausfall, konkurrierende Fortsetzung und Dateiimport in echtem BBB. Diese Fälle sind teilweise lokal geprüft; eine allgemeine Abnahme von Audio, Video oder Aufzeichnung ist damit nicht verbunden.
+Die spätere [Abschlussprüfung mit pilot.17](osh-planspiel-abnahme-2026-11-19.md) bestätigt die vollständige Wiederaufnahme im zweiten Raum, kontrollierten Präsentatorwechsel, Dateiimport 3/4 und Wiederholung einer unterbrochenen Speicheranfrage. Ein echter Dienstausfall oder Serverneustart sowie konkurrierende Fortsetzung bleiben nativ ungeprüft; lokale Prozess- und Konkurrenztests decken die Speicherlogik ab. Eine allgemeine Abnahme von Audio, Video oder Aufzeichnung ist damit nicht verbunden.
 
 ## Oberflächenkorrektur pilot.17
 

@@ -26,6 +26,7 @@ Stand: **19. November 2026** · pilot.16 wurde in beiden Räumen aktiviert. Numm
 
 | Ebene | Nachweis |
 | --- | --- |
+| Abschlussprüfung pilot.17, nativ | Zweiter Raum: Fortsetzen nach Konferenzende, zwei neue Kennungen, Leitungswechsel, vollständig abwesendes Team, Aufnahme im Fazit, Phasenwechsel und Speicherfehler mit Wiederholung. Importformate 3/4, Raumtrennung, Kopieren und 27 Zustandsprüfungen bestanden. [Nachweis und Grenzen](osh-planspiel-abnahme-2026-11-19.md). |
 | Oberflächenkorrektur pilot.17, lokal | Zentrierung und sichtbare Klappanzeige in neun Browserfällen, Tastatur, Typprüfung, 66 TypeScript-, 40 Python- und sechs Ruby-Tests sowie Paket geprüft; anschließend für beide Räume aktiviert und in Beispielraum A nativ geprüft. |
 | Spielnummer pilot.16, nativ | Beide Raumversionen und zwölf HTTPS-Dateien bestätigt; in Beispielraum A Nummer, Speicherung, späterer Client und exakte Wiederaufnahme nach Konferenzneubeginn geprüft. [Umfang und Grenzen](osh-planspiel-spielnummer-2026-11-19.md#native-bbb-prüfung-am-19-november-2026). |
 | Spielnummer pilot.16, lokal | 66 TypeScript-, 39 Python- und sechs Ruby-Tests, Typprüfung, Build/Paket und Browserprüfung mit zwei Konferenzen, neuen Kennungen, Import und schmaler Ansicht bestanden. [Details](osh-planspiel-spielnummer-2026-11-19.md). |
@@ -49,16 +50,16 @@ Die historische pilot.5-Partie wurde von den vorhandenen Teilnehmenden bedient u
 
 ## Noch live abzunehmen
 
-pilot.17: Zentrierung, Pfeil, Beschriftung, Klick und Tastatur sowie das Laden einer Testspiel-Vorschau sind in Beispielraum A nativ bestätigt. pilot.16: vollständiger Wiederaufnahmeablauf im zweiten Raum, Rollenwechsel, erzwungene Dienstfehler, konkurrierende Fortsetzung und Dateiimport bleiben nativ offen.
+Die [Abschlussprüfung mit pilot.17](osh-planspiel-abnahme-2026-11-19.md) bestätigt auch Wiederaufnahme im zweiten Raum, Rollenwechsel während des Spiels und Dateiimport 3/4. Eine gezielt blockierte Speicheranfrage wurde im eigenen Browser abgefangen und erfolgreich wiederholt. Produktiver Dienst-/Serverneustart und konkurrierende Fortsetzung bleiben nativ ungeprüft; Dauerhaftigkeit über getrennte Prozesse und konkurrierende Zugriffe sind lokal geprüft.
 
 pilot.15 ist aktiviert und die Leseansicht in beiden Räumen nativ geprüft. Späterer Beitritt, gespeicherte Änderungen, Raumtrennung und Neuladen sind bestätigt. Kontrollierter Präsentatorwechsel mit geöffneter Bibliothek, absichtlich verweigerter Zugriff, Dienstfehler und leere Sammlung bleiben für diese Funktion nativ offen; diese Fälle sind lokal geprüft. [Ablauf und Rückweg](osh-planspiel-ideensammlung-2026-11-19.md#aktivierung-und-rückweg).
 
 pilot.14 wurde zuvor für beide Räume aktiviert und dort geladen; der aktuelle Plugin-Stand ist pilot.17, der Speicherdienst bleibt bei pilot.16. Persönliche 2D-/3D-Ansichten, eigene Züge, Teamübernahme und die wichtigsten Teilnehmerwechsel sind nativ geprüft. [Gemeinsames Update und Rückweg zu pilot.12](osh-planspiel-update-vier-ideen-2026-11-10.md). Die folgenden erweiterten Abnahmefälle bleiben offen:
 
-1. Präsentatorwechsel während des Spiels und zeitgleiche Verwaltungsaktionen prüfen.
+1. Zeitgleiche Verwaltungsaktionen nativ prüfen; Präsentatorwechsel während des Spiels ist bestätigt.
 2. Weitere Teamaufteilungen und Teamrotation über die Phasengrenze durchspielen; geprüft wurde 2+2 mit Erweiterung auf 3+2 einschließlich eines pausierten Platzes.
 3. Alle sechs Phasen mit Überschießen, Warten, Fazitpflicht und Abschluss durchlaufen.
-4. Erzwungenen Netzwerkverlust, vollständig abwesendes Team, Wiederaufnahme eines pausierten Platzes mit unveränderter Kennung und Aufnahme während des Fazits nativ prüfen. Regulärer Austritt, offene Frage, vollständige Pause im Einzelmodus, neue Kennung und Aufnahme während eines Zuges sind geprüft.
+4. Vollständigen BBB-Netzwerkverlust und Wiederaufnahme eines pausierten Platzes mit unveränderter Kennung nativ prüfen. Regulärer Austritt, offene Frage, vollständig abwesendes Team, Aufnahme während des Fazits, vollständige Pause im Einzelmodus, neue Kennung und Aufnahme während eines Zuges sind geprüft.
 5. Export und Darstellung auf kleinen Fenstern sowie zusammen mit Audio, Video und Präsentation abnehmen.
 
 Für die Kartensets sind die Auswahl aller sechs Ideen, dieselbe Frage bei mehreren Teilnehmenden, Wiederbeitritt und der Wechsel zur nächsten Phase noch nativ in BBB abzunehmen.

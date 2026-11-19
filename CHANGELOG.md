@@ -2,6 +2,14 @@
 
 Dieses Changelog unterscheidet Änderungen der Dokumentation von App-Releases. Der Eintrag einer geplanten Funktion bedeutet keine Auslieferung. Historische Einträge wurden am 6. November 2026 aus den vorhandenen Änderungs- und Prüfunterlagen zusammengestellt.
 
+## 2026-11-19 – Abschlussprüfung zu Teilnehmerwechsel und Spielspeicher
+
+- pilot.17 unverändert in echten BBB-Konferenzen geprüft: Wiederaufnahme im zweiten Raum mit gleicher Nummer, zwei neuen Kennungen und exakt erhaltenem Fortschritt/Fazit; regulärer Zug und Teamrotation nach Fortsetzung.
+- Leitungswechsel, vollständig abwesendes Team bei offener Frage, Phasenabschluss, Aufnahme während des Fazits und Grenze von sechs Plätzen bestätigt.
+- Importformate 3/4 als Kopie, Raumtrennung, ungültige Eingabe, Kopieren und Wiederholung einer im eigenen Browser blockierten Speicheranfrage geprüft. 27 Zustandsprüfungen bestanden.
+- Speicherstand über zwei getrennte lokale Python-Prozesse exakt erhalten; produktiver Dienst startet automatisch. Kein produktiver Server-/Dienstneustart und keine allgemeine Medienabnahme.
+- [Ablauf, Nachweise und Grenzen](docs/osh-planspiel-abnahme-2026-11-19.md).
+
 ## 2026-11-19 – Fortsetzungseingang sichtbar und zentriert (pilot.17 aktiviert)
 
 - Fortsetzungsleiste und Vorbereitungskarte gemeinsam zentriert; spezifische CSS-Regel korrigiert die überlagernde `details`-Formatierung.

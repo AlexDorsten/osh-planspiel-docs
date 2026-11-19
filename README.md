@@ -12,6 +12,8 @@ Die maschinenlesbare Zuordnung von Dateien, Urhebern und Lizenzen steht in [`REU
 
 Öffentliches Dokumentationsrepository für die Planspiel-App in BigBlueButton 4.0. Stand: **19. November 2026** · pilot.16 wurde in beiden Räumen aktiviert. Nummernvergabe, Speicherung und Wiederaufnahme wurden in einer echten BBB-Konferenz geprüft; im zweiten Raum wurde die geladene Version bestätigt. **pilot.17 ist in beiden Räumen aktiviert; Zentrierung, Klappanzeige und Nummerneingabe wurden in einer frischen BBB-Konferenz geprüft.** [Spielnummer, Bedienung, Live-Prüfung und Oberflächenkorrektur](docs/osh-planspiel-spielnummer-2026-11-19.md). Die [Ideensammlung](docs/osh-planspiel-ideensammlung-2026-11-19.md) ist vor dem Start für alle Konferenzmitglieder lesbar. Die [Teilnehmerverwaltung](docs/osh-planspiel-teilnehmerwechsel-2026-11-19.md) ermöglicht Pausieren, Rückkehr und spätere Aufnahme im laufenden Spiel.
 
+Die [Abschlussprüfung von Teilnehmerwechsel und Spielspeicher](docs/osh-planspiel-abnahme-2026-11-19.md) bestätigt auch Wiederaufnahme im zweiten Raum, Leitungswechsel und Dateiimport 3/4. Der App-Code wurde dafür nicht verändert.
+
 ## Einstieg
 
 | Ziel | Dokument |

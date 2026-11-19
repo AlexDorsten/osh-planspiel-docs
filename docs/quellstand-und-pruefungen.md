@@ -88,6 +88,7 @@ Die Anwendungsarbeitskopie hat keine eigene Git-Revision. Die SHA-256-Werte beze
 | Build / Paket | erfolgreich; zwölf statische Dateien, fünf Paketprüfsummen bestätigt; Archiv pilot.16 unverändert; Speicherinstaller identisch zu pilot.16 |
 | Browser | Spielstart und Nummer, späterer Teilnehmer, Wiederaufnahme in neuer Konferenz mit neuen Kennungen, pausierte Plätze, offene Frage, exakt erhaltener Spielzustand, Sperrung alter Konferenz, Neuladen, unbekannte Nummer und Import 3/4 geprüft |
 | Darstellung | Neun Layoutfälle: drei Farbschemata × 390/800/1600 Pixel, gleiche Kanten und Breiten, Pfeil und Beschriftung sichtbar, Enter/Leertaste erfolgreich |
+| Abschlussprüfung pilot.17 | 27 Zustandsprüfungen bestanden: Wiederaufnahme im zweiten Raum, neue Kennungen, Leitungswechsel, Import 3/4, abwesendes Team, Fazitaufnahme, Speicherfehler/Wiederholung und Raumtrennung. [Prüfnachweis](osh-planspiel-abnahme-2026-11-19.md). Speicherstand zusätzlich über zwei getrennte Python-Prozesse exakt erhalten. |
 | Native BBB-Prüfung pilot.16 | beide Versionen geladen; Nummer, Speicherung, späterer Client und Wiederaufnahme in neuem Meeting in Beispielraum A geprüft |
 
 ## Paketprüfsummen
