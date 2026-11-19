@@ -2,7 +2,7 @@
 
 > Betriebsangaben sind anonymisierte Beispiele. [Platzhalter und Übertragung auf eine eigene Instanz](datenschutz-und-betriebsbeispiele.md) vor der Ausführung beachten.
 
-Stand: **19. November 2026** · Quellstand: **0.1.0-pilot.15** (lokal geprüft und paketiert), Installationsstand beider Räume weiterhin **0.1.0-pilot.14** (Teilnehmerfunktionen nativ geprüft) · Ereignisprotokoll: **4** (Historien mit Protokoll 2/3 lesbar). [Live-Prüfumfang und Grenzen](osh-planspiel-teilnehmerwechsel-2026-11-19.md#native-bbb-prüfung-am-19-november-2026).
+Stand: **19. November 2026** · Quell- und Installationsstand: **0.1.0-pilot.15** (beide Räume aktiviert, Ideensammlung nativ geprüft; Teilnehmerfunktionen zuvor mit pilot.14 geprüft) · Ereignisprotokoll: **4** (Historien mit Protokoll 2/3 lesbar). [Live-Prüfumfang und Grenzen](osh-planspiel-teilnehmerwechsel-2026-11-19.md#native-bbb-prüfung-am-19-november-2026).
 
 Dieses How-to führt durch den vorhandenen Quellcode: lokal bauen, einen gemeinsamen Spielzug nachvollziehen, Änderungen implementieren, prüfen und als BBB-Plugin ausliefern. Es setzt Grundkenntnisse in TypeScript, React und Terminalbefehlen voraus. Das Dokumentationsrepository enthält diese Anleitung; für die Befehle wird zusätzlich die Arbeitskopie des Anwendungsprojekts mit `apps/osh-planspiel/` benötigt.
 
@@ -318,7 +318,7 @@ Eine neue Konferenz anlegen und die tatsächlich geladene Script-Adresse prüfen
 
 ### Beispielraum A und Beispielraum B
 
-Die beiden vorhandenen Räume auf bbb.example.org sind für pilot.14 und die Ideenverwaltung eingerichtet. Der aktuelle Updateaufruf ist ausdrücklich an beide Raumidentitäten gebunden und erhält andere Apps, Ideenbestände und Einstellungen. Für fremde Instanzen oder weitere Räume ist ein eigener geprüfter Adapter nötig.
+Die beiden vorhandenen Räume auf bbb.example.org sind inzwischen für pilot.15 und die Ideenverwaltung eingerichtet. Der folgende Ablauf wurde am 19. November ausgeführt; eine Wiederholung erkennt den bereits aktualisierten Ideen-Dienst. Der aktuelle Updateaufruf ist ausdrücklich an beide Raumidentitäten gebunden und erhält andere Apps, Ideenbestände und Einstellungen. Für fremde Instanzen oder weitere Räume ist ein eigener geprüfter Adapter nötig.
 
 ```sh
 cd /srv/osh-planspiel-example/osh-planspiel-ideensammlung-20261119

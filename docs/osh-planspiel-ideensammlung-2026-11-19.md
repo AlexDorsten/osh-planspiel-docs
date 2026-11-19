@@ -1,6 +1,6 @@
 # Ideensammlung für alle – pilot.15
 
-Stand: **19. November 2026** · Umsetzung von [Issue #19](https://github.com/AlexDorsten/osh-planspiel-docs/issues/19) · **lokal implementiert, geprüft und paketiert; noch nicht aktiviert**. In beiden BBB-Räumen bleibt pilot.14 installiert. Die native Abnahme der neuen Lesefunktion steht aus.
+Stand: **19. November 2026** · Umsetzung von [Issue #19](https://github.com/AlexDorsten/osh-planspiel-docs/issues/19) · **in beiden BBB-Räumen aktiviert; neue Leseansicht nativ geprüft**. Beide echten Konferenzen haben pilot.15 geladen. Die erweiterten lokalen Prüfungen und die Grenzen der Live-Prüfung stehen unten.
 
 ## Bedienung und Rechte
 
@@ -48,15 +48,31 @@ Der lokale Browserprüfstand verwendet den echten Ideen-HTTP-Dienst mit simulier
 
 Die Dienstupdatetests prüfen unter anderem den unveränderten Ideenbestand samt Raumzuordnungen, wiederholtes Anwenden ohne weiteren Neustart, Rückweg, Wiederherstellung nach fehlgeschlagenem Neustart und Ablehnung unerwarteter Dateien oder Unit-Overrides. Der gemeinsame Updater aktiviert keine Raumänderung, wenn das Dienstupdate scheitert.
 
-Dies ist **keine native BBB-Abnahme von pilot.15**. Nach Aktivierung müssen insbesondere die echte BBB-Authentifizierung ohne Präsentationsrecht, spätere Beitritte, gespeicherte Änderungen und die Trennung beider produktiven Räume geprüft werden. Die native Teilnehmerprüfung von pilot.14 bleibt im [zugehörigen Prüfblatt](osh-planspiel-teilnehmerwechsel-2026-11-19.md) dokumentiert.
+Diese lokalen Prüfungen wurden anschließend um die folgende gezielte native BBB-Prüfung ergänzt. Die native Teilnehmerprüfung von pilot.14 bleibt im [zugehörigen Prüfblatt](osh-planspiel-teilnehmerwechsel-2026-11-19.md) dokumentiert.
+
+## Native BBB-Prüfung am 19. November 2026
+
+Die erste Nutzerrückmeldung nach der lokalen Umsetzung betraf noch den alten Serverstand: pilot.14 wurde ausgeliefert, der pilot.15-Pfad lieferte HTTP 404, und der Ideen-Dienst besaß noch ausschließlich Präsentator-Leserechte. Nach ausdrücklicher Freigabe wurden Plugin und Ideen-Dienst gemeinsam aktualisiert. Der Aktivierungsbericht bestätigt beide Raumverweise, unveränderte Ideen durch den Updater und ausschließlich den Neustart des Ideen-Dienstes. Alle zwölf Dateien stimmen über HTTPS mit dem freigegebenen Release überein.
+
+Mit getrennten, gekennzeichneten Testclients und echter BBB-Authentifizierung wurde anschließend geprüft:
+
+- In beiden Räumen lädt pilot.15; Teilnehmer ohne Präsentationsrecht sehen vor dem Start sechs gespeicherte Titel und die zugehörigen Beschreibungen, ohne Bearbeitungsfelder.
+- Im zweiten Raum wurden alle sechs Beschreibungen durch unabhängige Auswahl aufgerufen. Der später beigetretene Leseclient erhielt den aktuellen Bestand.
+- Zwei automatische Ideenabrufe im ersten Teilnehmerclient lieferten HTTP 200. Im zweiten Raum erschien eine ausdrücklich temporäre Testidee nach dem Speichern automatisch samt mehrzeiliger Beschreibung. Gespeicherte Textänderungen erschienen ebenfalls automatisch; ein noch ungespeicherter Entwurf wurde nicht angezeigt.
+- Der erste Raum enthielt die Testidee auch nach einem frischen Abruf nicht. Die Testclients der beiden Räume verwenden getrennte Sitzungen.
+- Nach Neuladen und Schließen des BBB-Audiodialogs waren alle sechs ursprünglichen Ideen wieder auswählbar. Der Client ohne Präsentationsrecht blieb ohne Bearbeitungsfelder; manuelles Aktualisieren lieferte HTTP 200.
+- Die temporäre Testidee wurde wieder gelöscht und verschwand auch beim Teilnehmer. Der SHA-256-Vergleich über die ursprünglichen Ideenobjekte vor und nach dem Test war identisch. Die Raumrevision erhöhte sich durch die Test-Schreibvorgänge; eine bytegleiche gesamte Speicherdatei wird nicht behauptet.
+- Alle drei Testclients verließen die Konferenzen regulär. Es wurde keine Konferenz für andere beendet und kein Spiel gestartet.
+
+Damit ist der gemeldete fehlende Lesezugriff behoben. Die Prüfung deckt keine vollständige BBB-Abnahme ab: Medien und Präsentationsauslieferung wurden nicht abgenommen; in den BBB-Logs waren 406-/CORS- und Clientfehler vorhanden. Die Ideenabrufe und die geprüften Planspielfunktionen waren erfolgreich. Kontrollierter Rollenwechsel, absichtlich verweigerter Zugriff, Dienstfehler und leere Sammlung bleiben für pilot.15 lokal geprüft, aber nicht Teil dieser nativen Prüfung. Screenshots, Rohlogs und konkrete Serverangaben bleiben in der privaten Arbeitskopie.
 
 ## Aktivierung und Rückweg
 
 Ein reines Plugin-Update reicht nicht: Der bisherige Ideen-Dienst erlaubt Lesen nur mit Präsentationsrecht. Das vorbereitete Paket enthält deshalb den Dienstupdater `update-ideas.py`; der gemeinsame `update-rooms.py` bindet ihn bereits ein. `install-ideas.py` bleibt für die Erstinstallation vorgesehen und darf nicht die vorhandene Zwei-Raum-Konfiguration ersetzen.
 
-Die folgenden Pfade und Raumbezeichnungen sind anonymisierte Beispiele. Die Anwendungsarbeitskopie liefert das Paket unter `apps/osh-planspiel/output/releases/0.1.0-pilot.15/`. Das Paket wurde noch nicht auf den Server übertragen.
+Die folgenden Pfade und Raumbezeichnungen sind anonymisierte Beispiele. Die Anwendungsarbeitskopie liefert das Paket unter `apps/osh-planspiel/output/releases/0.1.0-pilot.15/`. Das Paket wurde übertragen; alle fünf Prüfsummen stimmten auch auf dem Server. Der Betreiber führte anschließend den Aufruf `apply` mit interaktiver sudo-Anmeldung aus.
 
-Nach Übertragung und Freigabe zur Aktivierung:
+Ausgeführter Aktivierungsweg (für die bestehende, freigegebene Installation):
 
 ```sh
 cd /srv/osh-planspiel-example/osh-planspiel-ideensammlung-20261119

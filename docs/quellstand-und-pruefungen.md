@@ -1,6 +1,6 @@
 # Quellstand und Prüfungen
 
-Stand: **19. November 2026** · lokal geprüfte und paketierte App **0.1.0-pilot.15**, SDK **1.0.0-beta.3**, Ereignisprotokoll **4** (Historien 2/3 lesbar), JSON-Exportformat **3**. pilot.15 ist noch nicht auf den Server übertragen oder aktiviert; beide Räume verwenden weiterhin pilot.14.
+Stand: **19. November 2026** · lokal und gezielt nativ geprüfte App **0.1.0-pilot.15**, SDK **1.0.0-beta.3**, Ereignisprotokoll **4** (Historien 2/3 lesbar), JSON-Exportformat **3**. pilot.15 ist in beiden Räumen aktiviert und in echten BBB-Clients geladen; der Ideen-Dienst unterstützt Lesen für angemeldete Raumteilnehmende.
 
 Die Anwendungsarbeitskopie hat keine eigene Git-Revision. Die SHA-256-Werte bezeichnen die geprüften Quellen relativ zu `apps/osh-planspiel/`; ausführbare Quellen und Installationspakete liegen außerhalb dieses Dokumentationsrepos. Die Umsetzung von #19 ist zusätzlich lokal als Quellsicherung und Patch gegen pilot.14 festgehalten.
 
@@ -87,7 +87,8 @@ Die Anwendungsarbeitskopie hat keine eigene Git-Revision. Die SHA-256-Werte beze
 | Build / Paket | erfolgreich; zwölf statische Dateien, fünf Paketprüfsummen bestätigt |
 | Browser | Leseansicht, gespeicherte Änderungen, unabhängige Auswahl, späterer Beitritt, Neuladen, Löschen, leere Sammlung, getrennte Räume, Rollenwechsel, Fehlerfälle und Spielstart geprüft |
 | Darstellung | Desktop und 390-Pixel-Ansicht visuell geprüft; keine horizontale Überbreite |
-| Server, nur lesend | Installierter Ideen-Code, Erstvorlage und Unit stimmen mit dem erwarteten Vorgänger überein; keine systemd-Overrides |
+| Aktivierung und native Prüfung | Beide Raumverweise, zwölf HTTPS-Dateien, Dienstzustand und Leserechte bestätigt. Leseansicht in beiden Räumen, gespeicherte Änderungen, Raumtrennung, Neuladen und Aufräumen geprüft; [Prüfumfang](osh-planspiel-ideensammlung-2026-11-19.md#native-bbb-prüfung-am-19-november-2026) |
+| Serverkompatibilität vor dem Update, nur lesend | Installierter Ideen-Code, Erstvorlage und Unit stimmen mit dem erwarteten Vorgänger überein; keine systemd-Overrides |
 
 ## Paketprüfsummen
 
@@ -103,4 +104,4 @@ Paketverzeichnis: `apps/osh-planspiel/output/releases/0.1.0-pilot.15/`.
 
 Der Browserprüfstand verwendet den echten lokalen Ideen-Dienst mit simulierter BBB-Authentifizierung und simuliertem SDK-Transport. Er ersetzt keine native BBB-Abnahme. Die öffentliche Dokumentation enthält keine rohen Konferenzprotokolle.
 
-[Funktion, Prüfungen und vorbereiteter Updatepfad](osh-planspiel-ideensammlung-2026-11-19.md) · [Native Teilnehmerprüfung pilot.14](osh-planspiel-teilnehmerwechsel-2026-11-19.md#native-bbb-prüfung-am-19-november-2026) · [Stand und Abnahme](stand-und-abnahme.md).
+[Funktion, Prüfungen und Updatepfad](osh-planspiel-ideensammlung-2026-11-19.md) · [Native Teilnehmerprüfung pilot.14](osh-planspiel-teilnehmerwechsel-2026-11-19.md#native-bbb-prüfung-am-19-november-2026) · [Stand und Abnahme](stand-und-abnahme.md).

@@ -2,9 +2,9 @@
 
 **Bedienungsanleitung und Spielregeln**
 
-Beschriebener Quellstand **0.1.0-pilot.15** · Stand: 19.11.2026 · lokal geprüft, noch nicht aktiviert. In beiden Räumen läuft weiterhin pilot.14 mit nativ geprüften Teilnehmerfunktionen ([Prüfumfang](osh-planspiel-teilnehmerwechsel-2026-11-19.md#native-bbb-prüfung-am-19-november-2026)).
+Online-Version **0.1.0-pilot.15** · Stand: 19.11.2026 · in beiden Räumen aktiviert; die Ideensammlung ohne Präsentationsrecht ist nativ geprüft. Die Teilnehmerfunktionen wurden zuvor mit pilot.14 nativ geprüft ([Prüfumfang](osh-planspiel-teilnehmerwechsel-2026-11-19.md#native-bbb-prüfung-am-19-november-2026)).
 
-Neu in pilot.15: Alle können vor dem Start die gespeicherten Ideen des Raums ansehen. [Umsetzung, Prüfungen und noch ausstehende Aktivierung](osh-planspiel-ideensammlung-2026-11-19.md).
+Neu in pilot.15: Alle können vor dem Start die gespeicherten Ideen des Raums ansehen. [Umsetzung, Aktivierung und Live-Prüfung](osh-planspiel-ideensammlung-2026-11-19.md#native-bbb-prüfung-am-19-november-2026).
 
 ## Gemeinsam eine Idee durchspielen
 

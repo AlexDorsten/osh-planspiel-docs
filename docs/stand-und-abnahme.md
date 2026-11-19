@@ -1,6 +1,6 @@
 # Aktueller Stand und Abnahme
 
-Stand: **19. November 2026** · Quellstand **0.1.0-pilot.15**, lokal geprüft und paketiert; installierter Stand beider Räume weiterhin **0.1.0-pilot.14**, dessen Teilnehmerfunktionen nativ geprüft sind · SDK **1.0.0-beta.3** · Ereignisprotokoll **4**, Historien mit Protokoll 2/3 lesbar; JSON-Exportformat 3. Dies ist eine gezielte Funktionsprüfung, keine vollständige Abnahme aller Spielformen und BBB-Medienfunktionen.
+Stand: **19. November 2026** · Quell- und Installationsstand beider Räume **0.1.0-pilot.15**, Ideensammlung nativ geprüft; Teilnehmerfunktionen zuvor mit pilot.14 nativ geprüft · SDK **1.0.0-beta.3** · Ereignisprotokoll **4**, Historien mit Protokoll 2/3 lesbar; JSON-Exportformat 3. Dies ist eine gezielte Funktionsprüfung, keine vollständige Abnahme aller Spielformen und BBB-Medienfunktionen.
 
 ## Implementiert
 
@@ -24,6 +24,7 @@ Stand: **19. November 2026** · Quellstand **0.1.0-pilot.15**, lokal geprüft un
 
 | Ebene | Nachweis |
 | --- | --- |
+| Aktivierung und native Ideensammlung pilot.15 | Beide Raumverweise und zwölf HTTPS-Dateien bestätigt; ausschließlich Ideen-Dienst neu gestartet. Teilnehmer ohne Präsentationsrecht sehen Titel und Beschreibungen in beiden echten Räumen. Gespeicherte Änderungen, Entwurfsschutz, Raumtrennung, Löschen, Neuladen und manuelles Aktualisieren geprüft; Testidee entfernt, ursprüngliche Inhalte per Hashvergleich erhalten. [Prüfumfang](osh-planspiel-ideensammlung-2026-11-19.md#native-bbb-prüfung-am-19-november-2026). |
 | Ideensammlung pilot.15, am 19. November | Typprüfung, 59 TypeScript-, 31 Python- und sechs Ruby-Tests (26 Assertions), Build/Paket und fünf Paketprüfsummen erfolgreich. Mehrere Browserclients: gespeicherte Änderungen, späterer Beitritt, unabhängige Auswahl, Löschen, leere Sammlung, Neuladen, getrennte Räume, Rollenwechsel, Fehlerfälle, Spielstart und 390-Pixel-Ansicht geprüft. [Details und Grenzen](osh-planspiel-ideensammlung-2026-11-19.md). |
 | Aktivierung pilot.14, am 19. November | Beide Raumverweise bestätigt, alle zwölf HTTPS-Dateien identisch mit dem Release; pilot.14 in beiden echten Konferenzen geladen. Ideen unverändert, kein Dienstneustart. |
 | Native Teilnehmerprüfung pilot.14 | Offene Frage beim Austritt, vollständige Pause, spätere Aufnahme, Rückkehr mit neuer BBB-Kennung, eigener Zug und Phasenwechsel trotz pausierter Figur erfolgreich. Teamübernahme und regulärer Zug eines neuen Teammitglieds geprüft. Exporte nach Neuladen und aus drei 2D-/3D-Clients identisch. [Prüfumfang und Grenzen](osh-planspiel-teilnehmerwechsel-2026-11-19.md#native-bbb-prüfung-am-19-november-2026). |
@@ -43,9 +44,9 @@ Die historische pilot.5-Partie wurde von den vorhandenen Teilnehmenden bedient u
 
 ## Noch live abzunehmen
 
-pilot.15 ist noch nicht installiert. Nach der Aktivierung sind der Zugriff ohne Präsentationsrecht, gespeicherte Änderungen, Raumtrennung und spätere Beitritte in beiden echten BBB-Räumen zu prüfen. Der vorbereitete Updater aktualisiert dafür auch den Ideen-Dienst. [Ablauf und Rückweg](osh-planspiel-ideensammlung-2026-11-19.md#aktivierung-und-rückweg).
+pilot.15 ist aktiviert und die Leseansicht in beiden Räumen nativ geprüft. Späterer Beitritt, gespeicherte Änderungen, Raumtrennung und Neuladen sind bestätigt. Kontrollierter Präsentatorwechsel mit geöffneter Bibliothek, absichtlich verweigerter Zugriff, Dienstfehler und leere Sammlung bleiben für diese Funktion nativ offen; diese Fälle sind lokal geprüft. [Ablauf und Rückweg](osh-planspiel-ideensammlung-2026-11-19.md#aktivierung-und-rückweg).
 
-pilot.14 ist für beide Räume aktiviert und dort geladen worden. Persönliche 2D-/3D-Ansichten, eigene Züge, Teamübernahme und die wichtigsten Teilnehmerwechsel sind nativ geprüft. [Gemeinsames Update und Rückweg zu pilot.12](osh-planspiel-update-vier-ideen-2026-11-10.md). Die folgenden erweiterten Abnahmefälle bleiben offen:
+pilot.14 wurde zuvor für beide Räume aktiviert und dort geladen; der aktuelle Installationsstand ist pilot.15. Persönliche 2D-/3D-Ansichten, eigene Züge, Teamübernahme und die wichtigsten Teilnehmerwechsel sind nativ geprüft. [Gemeinsames Update und Rückweg zu pilot.12](osh-planspiel-update-vier-ideen-2026-11-10.md). Die folgenden erweiterten Abnahmefälle bleiben offen:
 
 1. Präsentatorwechsel während des Spiels und zeitgleiche Verwaltungsaktionen prüfen.
 2. Weitere Teamaufteilungen und Teamrotation über die Phasengrenze durchspielen; geprüft wurde 2+2 mit Erweiterung auf 3+2 einschließlich eines pausierten Platzes.
@@ -55,7 +56,7 @@ pilot.14 ist für beide Räume aktiviert und dort geladen worden. Persönliche 2
 
 Für die Kartensets sind die Auswahl aller sechs Ideen, dieselbe Frage bei mehreren Teilnehmenden, Wiederbeitritt und der Wechsel zur nächsten Phase noch nativ in BBB abzunehmen.
 
-Zusätzlich für die Ideenverwaltung: Anlegen, Speichern, Wiederladen und Löschen in BBB prüfen; dieselbe Raumidee in einer neuen Konferenz wiederfinden und die Trennung zu anderen Räumen bestätigen. Der Speicherdienst muss nach einem Dienstneustart denselben Bestand laden.
+Anlegen, Speichern, Wiederladen, Löschen und Raumtrennung der Ideenverwaltung sind mit pilot.15 nativ geprüft. Die vorhandenen Ideen blieben beim Dienstupdate erhalten. Ein zusätzlicher vollständiger Konferenzneubeginn mit einer neu angelegten Idee und ein weiterer kontrollierter Dienstneustart sind noch nicht eigens abgenommen.
 
 ## Grenzen und fachlich offene Punkte
 
