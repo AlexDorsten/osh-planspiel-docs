@@ -10,7 +10,7 @@ Das Repository wird unter **AlexDorsten/osh-planspiel-docs** geführt. **Florian
 
 Die maschinenlesbare Zuordnung von Dateien, Urhebern und Lizenzen steht in [`REUSE.toml`](REUSE.toml); die zugehörigen Lizenztexte liegen unter [`LICENSES/`](LICENSES/). [Prüfung und Pflege](CONTRIBUTING.md#lizenzzuordnung-mit-reuse-prüfen).
 
-Öffentliches Dokumentationsrepository für die Planspiel-App in BigBlueButton 4.0. Stand: **10. November 2026**, dokumentierter Quellstand: **0.1.0-pilot.13**. Vier neue Ideen erhalten je 87 Fragen; OpenShelf und UniProKit Maxi bleiben unverändert bei je 47. Lokal geprüft, Serveraktivierung und native Abnahme dieser Fassung noch offen. pilot.12 ist inzwischen für beide Räume eingerichtet.
+Öffentliches Dokumentationsrepository für die Planspiel-App in BigBlueButton 4.0. Stand: **19. November 2026**, dokumentierter Quellstand: **0.1.0-pilot.14**. Die Spielleitung kann abwesende Personen pausieren, Rückkehrende wieder aufnehmen und neue Personen im laufenden Spiel hinzufügen. Lokal geprüft und paketiert; Serveraktivierung und native Abnahme dieser Fassung noch offen. Der zuletzt dokumentierte Installationsstand der beiden Räume ist pilot.12.
 
 ## Einstieg
 
@@ -18,6 +18,7 @@ Die maschinenlesbare Zuordnung von Dateien, Urhebern und Lizenzen steht in [`REU
 | --- | --- |
 | Originalmaterialien, Herkunft und Lizenz nachlesen | [Zenodo-Dateien](originalmaterial/zenodo-17811561/README.md) · [Lizenzzuordnung](LIZENZ.md) |
 | App verstehen und weiterentwickeln | [Implementierungs-How-to](docs/osh-planspiel-implementierung-howto.md) |
+| Mitspieler während des Spiels verwalten | [Teilnehmerwechsel pilot.14: Bedienung, Regeln und Prüfung](docs/osh-planspiel-teilnehmerwechsel-2026-11-19.md) |
 | Aktuellen Funktions- und Prüfstand kennen | [Stand und Abnahme](docs/stand-und-abnahme.md) |
 | Online-Spiel vorbereiten und spielen | [Bedienung und Spielregeln](docs/osh-planspiel-bedienungsanleitung-online.md) · [PDF, Stand pilot.12](pdf/OSH-Planspiel_Bedienungsanleitung_Online_v0.1.0-pilot.12.pdf) |
 | Installation und Updates durchführen | [Aktueller Ablauf im How-to](docs/osh-planspiel-implementierung-howto.md#11-in-bbb-einbinden-und-aktualisieren) |
@@ -34,7 +35,7 @@ Die maschinenlesbare Zuordnung von Dateien, Urhebern und Lizenzen steht in [`REU
 
 Die App verwendet TypeScript, React und das BBB-Plugin-SDK 1.0.0-beta.3. Statische Dateien werden auf dem vorhandenen BBB-Server ausgeliefert; native BBB-Datenkanäle synchronisieren die Spielereignisse. Für die Ideenverwaltung läuft ein kleiner lokaler Speicherdienst auf demselben BBB-Server; die Ideen werden je Raum in einer portierbaren JSON-Datei aufbewahrt. Ein zusätzlicher Rechner wird nicht benötigt.
 
-Es spielen 1–6 Personen. Ab vier Personen sind die vereinbarten Teamaufteilungen möglich. Die aktive Person bedient ihren Zug; die BBB-Präsentatorrolle bleibt bei der Spielleitung. Alle Figuren warten am Phasenende aufeinander, bevor das gemeinsame Fazit und der Phasenwechsel erfolgen.
+Es gibt 1–6 Spielplätze einschließlich pausierter Personen. Ab vier Personen sind die vereinbarten Teamaufteilungen möglich. Die aktive Person bedient ihren Zug; die BBB-Präsentatorrolle bleibt bei der Spielleitung. Alle mitspielenden Figuren warten am Phasenende aufeinander; vollständig pausierte Figuren blockieren das gemeinsame Fazit und den Phasenwechsel nicht.
 
 Der Betrieb von pilot.5 ist in Beispielraum A auf bbb.example.org nachgewiesen. Spielstart und ein Würfelwurf wurden direkt in BBB beobachtet. Eine vollständige Live-Abnahme aller Teamaufteilungen und Phasen steht noch aus.
 
@@ -44,7 +45,7 @@ Dieses Repository enthält Anleitungen, Versionsnotizen, eine Bedienungs-PDF, Ab
 
 Für ausführbare Entwicklungsbefehle wird die Anwendungsarbeitskopie mit `apps/osh-planspiel/` benötigt. Pfade dieses Namens in den Dokumenten beziehen sich auf jene Arbeitskopie. [Quellstand und Prüfungen](docs/quellstand-und-pruefungen.md) halten die zugehörigen Dateiprüfsummen fest.
 
-Die Markdown-Anleitungen beschreiben pilot.13; die bisherige Bedienungs-PDF bleibt ausdrücklich der ältere Stand pilot.12. Beide Fassungen arbeiten mit sechs persönlichen Ansichten (1–3 und 7–9). Die dritte Phase heißt „Verteilung“. Die drei Bitmap-Spielpläne zeigen dort acht getrennte Felder; die sechs gleich großen Sektoren orientieren sich an der freigegebenen Referenz. Frühere PDFs und Abbildungen bleiben als historische Stände erhalten. Die Würfelanimation ist ein Entwurf und noch kein Bestandteil dieser App-Version.
+Die Markdown-Anleitungen beschreiben pilot.14; die bisherige Bedienungs-PDF bleibt ausdrücklich der ältere Stand pilot.12. Beide Fassungen arbeiten mit sechs persönlichen Ansichten (1–3 und 7–9). Die dritte Phase heißt „Verteilung“. Die drei Bitmap-Spielpläne zeigen dort acht getrennte Felder; die sechs gleich großen Sektoren orientieren sich an der freigegebenen Referenz. Frühere PDFs und Abbildungen bleiben als historische Stände erhalten. Die Würfelanimation ist ein Entwurf und noch kein Bestandteil dieser App-Version.
 
 Das [KI-Konzept](docs/ki-funktionen-konzept.md) beschreibt unter anderem Fazit-Assistent, Perspektiven-Coach, Solospiel-Begleitung und mögliche Transkriptunterstützung. Es enthält Vorschläge für spätere Erweiterungen; auch pilot.13 besitzt diese Funktionen noch nicht.
 

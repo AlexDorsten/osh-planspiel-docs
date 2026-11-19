@@ -2,7 +2,7 @@
 
 **Bedienungsanleitung und Spielregeln**
 
-Online-Version **0.1.0-pilot.13** · Stand: 10.11.2026
+Online-Version **0.1.0-pilot.14** · Stand: 19.11.2026 · lokal geprüft, Serveraktivierung offen
 
 Die vier zusätzlichen Kartensets dieser Fassung sind lokal geprüft und zur Aktivierung in Beispielraum A und Beispielraum B vorbereitet. [Update und Aktivierung](osh-planspiel-update-vier-ideen-2026-11-10.md).
 
@@ -53,7 +53,7 @@ Die **Spielleitung ist die Person mit BBB-Präsentationsrecht**. Das muss nicht 
 
 1. Die Spielleitung wählt unter „Welche Idee betrachtet ihr?“ eine gespeicherte Idee oder legt eine neue an. Titel und Beschreibung sind getrennte Felder.
 2. Unter „Mitspielende aus dieser Konferenz“ erscheinen die aktuellen BBB-Namen. Bis zu sechs Personen sind vorausgewählt. Mit den Kästchen wählt ihr aus, wer tatsächlich mitspielt.
-3. **Später Beigetretene können vor dem Start noch aufgenommen werden.** Die Liste aktualisiert sich laufend. Eine bewusst getroffene Auswahl bleibt erhalten; neue Personen lassen sich hinzufügen. Sind bereits sechs ausgewählt, zuerst jemanden abwählen. Erst „Planspiel beginnen“ legt die Besetzung fest.
+3. **Später Beigetretene können vor dem Start noch aufgenommen werden.** Die Liste aktualisiert sich laufend. Eine bewusst getroffene Auswahl bleibt erhalten; neue Personen lassen sich hinzufügen. Sind bereits sechs ausgewählt, zuerst jemanden abwählen. „Planspiel beginnen“ legt die anfängliche Besetzung fest; später nutzt die Spielleitung den Reiter „Mitspielende“.
 4. Mit den Pfeilen neben den Namen ändert ihr die Reihenfolge. Diese bestimmt die Figuren- und Teamzuordnung. Die Vorschau zeigt, wer zu welcher Figur gehört.
 5. Unter „Spielweise“ wählt ihr eigene Figuren oder eine passende Teamaufteilung.
 
@@ -69,13 +69,17 @@ Die **Spielleitung ist die Person mit BBB-Präsentationsrecht**. Das muss nicht 
 6. Unter „Offene Regeln für diesen Test“ wählt die Spielleitung die **Startposition**: vor dem ersten Feld oder auf dem ersten Feld. Diese Auswahl gilt in allen sechs Phasen. Standard ist „Vor dem ersten Feld“.
 7. Wählt **87 Originalkarten** oder **individuelle Fragen** mit passendem Set. Danach **Planspiel beginnen** anklicken.
 
-**Vor dem Klick prüfen:** Stimmen Idee, Namen, Reihenfolge und Teams? Nach dem Start werden keine zusätzlichen Spielplätze angelegt und die Teamaufteilung bleibt bestehen. Ein späterer Konferenzbeitritt ist weiterhin möglich; die Person kann zuschauen und mitdiskutieren.
+**Vor dem Klick prüfen:** Stimmen Idee, Namen, Reihenfolge und Teams? Nach dem Start kann die Spielleitung über **Mitspielende** abwesende Personen pausieren, zurückgekehrte Personen wieder aufnehmen und neue Personen hinzufügen.
+
+Neue Einzelspieler beginnen am Start der aktuellen Phase; neue Teammitglieder übernehmen die Position ihres bestehenden Teams (höchstens drei Personen je Team). Während des Fazits warten sie auf die nächste Phase, beim letzten Fazit nehmen sie am Abschluss teil. Höchstens sechs Plätze einschließlich pausierter Plätze bleiben reserviert.
+
+Bei kurzer Unterbrechung kann die Rückkehr abgewartet werden. Pausiert die Spielleitung eine abwesende Person, übernimmt gegebenenfalls ein Teammitglied den offenen Zug. Ist die ganze Figur pausiert, kann die Spielleitung **Besprechung abschließen und weiter** wählen. Die offene Karte bleibt bis dahin erhalten. Sind alle pausiert, bleibt das Spiel wiederaufnehmbar. Rückkehrende mit neuer BBB-Kennung werden ausdrücklich ihrem bisherigen Platz zugeordnet; sie werden nicht als neue Spieler angelegt. [Vollständige Regeln und Beispiele](osh-planspiel-teilnehmerwechsel-2026-11-19.md).
 
 ## Wer bedient was?
 
 | Person | Bedienung |
 | --- | --- |
-| Spielleitung | Vorbereitung, Spielstart, gemeinsame Fazits, Phasenwechsel und Abschluss |
+| Spielleitung | Vorbereitung, Spielstart, Teilnehmerverwaltung, Abschluss pausierter Besprechungen, gemeinsame Fazits, Phasenwechsel und Abschluss |
 | Aktive Person | Würfeln, optionale Zusatzfrage im eigenen Zug, „Besprochen - weiter“ |
 | Übrige Personen | Gemeinsame Ansicht, Diskussion, Fazits und Wertdimensionen lesen; Ergebnisse exportieren |
 
@@ -138,7 +142,7 @@ Während einer Besprechung kann die zuständige Person mit **Zusätzliche Frage 
 3. Besprecht gemeinsam die angezeigte Perspektive oder Frage in der Videokonferenz. Auch die gerade nicht aktiven Personen bringen ihre Gedanken ein.
 4. Wenn ihr fertig seid, klickt die aktive Person auf **Besprochen - weiter**. Erst dann endet der Zug und die nächste noch nicht wartende Figur ist dran.
 
-**Belegte Zielfelder:** Ist ein reguläres Zielfeld durch eine andere Figur besetzt, rückt die App auf das nächste freie Feld innerhalb derselben Phase weiter. Spätestens auf Feld 8 wird angehalten.
+**Belegte Zielfelder:** Ist ein reguläres Zielfeld durch eine andere mitspielende Figur besetzt, rückt die App auf das nächste freie Feld innerhalb derselben Phase weiter. Spätestens auf Feld 8 wird angehalten.
 
 **Zu hohe Würfelzahl:** Eine Figur auf Feld 6, die eine 5 würfelt, endet auf Feld 8. Überzählige Schritte verfallen; sie werden nicht in die nächste Phase übertragen. Bestätigt auch diesen Zug nach eurer Besprechung. Die Figur wartet danach und würfelt in dieser Phase nicht mehr. Auf Feld 8 dürfen mehrere Figuren stehen. Seine pinke Markierung löst keine automatische Zusatzfrage aus.
 
@@ -150,12 +154,12 @@ Beispiel: Anna, Ben und Clara bilden Team 1. Anna bedient dessen ersten Zug, Ben
 
 ### Erst gemeinsam abschließen, dann weitergehen
 
-1. Wenn **alle Figuren auf Feld 8** angekommen und die letzten Besprechungen bestätigt sind, zeigt die App „Alle sind angekommen“.
+1. Wenn **alle mitspielenden Figuren auf Feld 8** angekommen und die letzten Besprechungen bestätigt sind, beginnt das gemeinsame Fazit. Vollständig pausierte Figuren blockieren es nicht.
 2. Fasst die wichtigsten Erkenntnisse dieser Phase gemeinsam zusammen. Über „Werte“ könnt ihr die Wertdimensionen als Gesprächshilfe nachlesen. Eine Zusatzfrage ist freiwillig; eine offene Frage muss vor dem Phasenwechsel abgeschlossen werden.
 3. Die Spielleitung trägt das Ergebnis in **Gemeinsames Fazit** ein und klickt auf **Fazit speichern**. Erst die Speicherbestätigung zeigt, dass der Text im gemeinsamen Spielstand angekommen ist. Die übrigen Personen sehen das gespeicherte Fazit.
 4. Mit **Gemeinsam zur nächsten Phase** setzt die Spielleitung fort. Dafür muss ein nicht leeres Fazit gespeichert sein. Wenn der Text danach noch geändert wurde, zuerst erneut speichern.
 
-Zu Beginn jeder neuen Phase stehen alle Figuren wieder an der gewählten Startposition. Die erste Figur beginnt; die abwechselnde Bedienung innerhalb der Teams wird fortgesetzt. Nach Phase 6 heißt die Schaltfläche **Spiel abschließen**. Danach könnt ihr alle sechs Fazits gemeinsam ansehen und exportieren.
+Zu Beginn jeder neuen Phase stehen alle Figuren wieder an der gewählten Startposition. Die erste nicht pausierte Figur beginnt; die abwechselnde Bedienung innerhalb der Teams wird fortgesetzt. Nach Phase 6 heißt die Schaltfläche **Spiel abschließen**. Danach könnt ihr alle sechs Fazits gemeinsam ansehen und exportieren.
 
 <!-- pagebreak -->
 
@@ -163,6 +167,7 @@ Zu Beginn jeder neuen Phase stehen alle Figuren wieder an der gewählten Startpo
 
 ### Die Oberfläche bedienen
 
+- **Mitspielende** zeigt Spielplätze, Pausen und Anwesenheit; die Spielleitung kann hier die Teilnahme verwalten.
 - **Aktueller Zug** zeigt aktive Person, Würfelzahl, Perspektive oder Karte und die passenden Bedienknöpfe.
 - **Fazits** zeigt alle gespeicherten Zusammenfassungen. **Werte** zeigt die Wertdimensionen als Gesprächshilfe.
 - Die **Ansichtsauswahl oben** bietet sechs persönliche Varianten: **1 – 2D – Klar**, **2 – 2D – Werkstatt**, **3 – 2D – Dialog**, **7 – 3D – Bitmap-Tischmodell**, **8 – 3D – Bitmap-Werkstatt** und **9 – 3D – Bitmap-Spiellandschaft**. Die bisherigen Ansichten 4–6 sind entfernt; eine gespeicherte Auswahl wird automatisch auf die entsprechende Bitmap-Variante umgestellt. 7–9 zeigen das ganze illustrierte Brett auf einer passenden Tischfläche mit plastischem Kartenbereich. Jede Person kann unabhängig wählen, auch ohne Präsentationsrecht. Die eigene Auswahl ändert weder den Spielstand noch die Ansicht anderer Personen.
@@ -185,7 +190,7 @@ Zu Beginn jeder neuen Phase stehen alle Figuren wieder an der gewählten Startpo
 | Vor dem Start sind keine Auswahlen sichtbar | Warteansicht: Nur die Person mit BBB-Präsentationsrecht bereitet das Spiel vor. |
 | „Planspiel beginnen“ ist gesperrt | Teilnehmerauswahl und Idee prüfen, Kartenmodus und gegebenenfalls passendes Set auswählen und BBB-Verbindung abwarten. |
 | „Würfeln“ fehlt | Aktiven Namen prüfen. Nur diese Person bedient den Zug. Angekommene Figuren warten. |
-| Eine Person hat die Verbindung verloren | Rückkehr abwarten. Bei neuer BBB-Kennung nutzt die Spielleitung „Abwesende Mitspielende neu zuordnen“ für den bestehenden Platz. |
+| Eine Person hat die Verbindung verloren | Rückkehr abwarten oder unter „Mitspielende“ pausieren. Bei neuer BBB-Kennung den bestehenden Platz wieder zuordnen; bei gleicher Kennung einen pausierten Platz wieder aufnehmen. |
 | BBB bestätigt eine Aktion noch nicht | Verbindung prüfen; keine automatische Wiederholung. Bei Bedarf dieselbe laufende Konferenz neu laden und den Spielstand prüfen. |
 
 ### Regeln und Grenzen der aktuellen Testfassung

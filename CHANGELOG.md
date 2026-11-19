@@ -2,6 +2,15 @@
 
 Dieses Changelog unterscheidet Änderungen der Dokumentation von App-Releases. Der Eintrag einer geplanten Funktion bedeutet keine Auslieferung. Historische Einträge wurden am 6. November 2026 aus den vorhandenen Änderungs- und Prüfunterlagen zusammengestellt.
 
+## App 0.1.0-pilot.14 – lokal vorbereitet am 2026-11-19
+
+- [Issue #17](https://github.com/AlexDorsten/osh-planspiel-docs/issues/17): Spielleitung kann abwesende Personen pausieren, Rückkehrende wieder aufnehmen und neue Personen während des Spiels hinzufügen. Neuer Reiter „Mitspielende“, unveränderte Grenze von sechs belegten Plätzen einschließlich Pausen.
+- Teamübernahme offener Züge, ausdrücklicher Abschluss pausierter Besprechungen, Phasenabschluss ohne vollständig pausierte Figuren und wiederaufnehmbarer Zustand bei vollständiger Pause.
+- Einzelspieler steigen am Start der aktuellen Phase ein; neue Teammitglieder an der Position ihres Teams. Aufnahme während des Fazits öffnet die Phase nicht erneut. Rückkehr mit neuer BBB-ID erhält den vorhandenen Spielplatz.
+- Ereignisprotokoll 4, Protokolle 2/3 weiterhin lesbar; JSON-Exportformat 3. Neue Leitungsaktionen werden über den bestehenden Presenter-Kanal synchronisiert.
+- Typprüfung, 59 TypeScript-, 18 Python- und 5 Ruby-Tests bestanden. Mehrere Browserclients, Neuladen, Zuschauerrechte, Einzel-/Teammodus und schmale Ansicht geprüft; Release gebaut und paketiert. [Regeln und Prüfnachweise](docs/osh-planspiel-teilnehmerwechsel-2026-11-19.md).
+- Serveraktivierung und native BBB-Abnahme stehen noch aus. Historische PDFs bleiben bei ihrem gekennzeichneten Stand.
+
 ## Dokumentation – 2026-11-14
 
 - Öffentliches Repository unter unverändertem Namen neu angelegt: ein neuer Start-Commit auf `main`, keine Übernahme der bisherigen Commit-Historie oder des alten Maintainer-Branches. Aktuelle Dokumentation, Originalmaterialien, Lizenzzuordnung und Quellenangaben bleiben erhalten. 17 Issues und 22 Kommentare aus geprüfter lokaler Sicherung wieder angelegt; ursprüngliche Autoren, Zeitpunkte und sieben Reaktionen als Text erhalten.

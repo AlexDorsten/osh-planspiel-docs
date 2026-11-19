@@ -2,7 +2,7 @@
 
 > Betriebsangaben sind anonymisierte Beispiele. [Platzhalter und Übertragung auf eine eigene Instanz](datenschutz-und-betriebsbeispiele.md) vor der Ausführung beachten.
 
-Stand: **10. November 2026** · dokumentierter Quellstand: **0.1.0-pilot.13** (lokal geprüft, Aktivierung offen; zuletzt live bestätigt: pilot.5) · Ereignisprotokoll: **3** (Originalhistorien mit Protokoll 2 lesbar).
+Stand: **19. November 2026** · dokumentierter Quellstand: **0.1.0-pilot.14** (lokal geprüft, Aktivierung offen; zuletzt live bestätigt: pilot.5) · Ereignisprotokoll: **4** (Historien mit Protokoll 2/3 lesbar).
 
 Dieses How-to führt durch den vorhandenen Quellcode: lokal bauen, einen gemeinsamen Spielzug nachvollziehen, Änderungen implementieren, prüfen und als BBB-Plugin ausliefern. Es setzt Grundkenntnisse in TypeScript, React und Terminalbefehlen voraus. Das Dokumentationsrepository enthält diese Anleitung; für die Befehle wird zusätzlich die Arbeitskopie des Anwendungsprojekts mit `apps/osh-planspiel/` benötigt.
 
@@ -76,6 +76,7 @@ Alle folgenden Pfade beziehen sich auf `apps/osh-planspiel/` in der Anwendungsar
 | `src/idea-editor.tsx` / `src/ideas.ts` | Ideenformular und authentifizierter Speicherzugriff | die Ideenverwaltung angepasst wird |
 | `server/ideas.py` | Raumbezogene JSON-Datei, BBB-Rechteprüfung und Schreibkonflikte | dauerhafte Ideen gespeichert werden |
 | `content/default-idea.de.json` | Erstvorlage für neue Räume | der vorausgefüllte Text geändert wird |
+| `src/player-manager.tsx` | Teilnehmerstatus, Pausieren, Wiederaufnahme und Nachrücken | die Besetzung während des Spiels bedient wird |
 | `src/app.tsx` | Vorbereitung, Spielfeld, Karten, Würfeln, Fazits und Export | die Bedienung oder Darstellung geändert wird |
 | `src/views.ts` | Sechs persönliche Ansichten (1–3, 7–9), Migration entfernter IDs und lokale Speicherung je BBB-Kennung | eine Ansicht ergänzt oder ihre Speicherung geändert wird |
 | `src/board.tsx` | 2D-/3D-/Bitmap-Darstellung, Illustrationen und Figurenformen | Brett oder Hütchen geändert werden |
@@ -127,16 +128,17 @@ Die globale Sichtbarkeit liegt im gemeinsamen Spielzustand. Zusätzlich existier
 | Kein Spiel | Spielleitung sendet `start` |
 | `ready` | Aktive Person sendet `roll` |
 | `discussion` | Gemeinsam diskutieren, gegebenenfalls `draw`, dann `finish-discussion` |
-| `reflection` | Alle Figuren warten auf Feld 8; Spielleitung speichert `summary`, dann `next-phase` |
+| `reflection` | Alle mitspielenden Figuren warten auf Feld 8; Spielleitung speichert `summary`, dann `next-phase` |
+| `paused` | Alle Personen sind pausiert, keine offene Besprechung; Spielleitung nimmt eine Person wieder oder neu auf |
 | `finished` | Ergebnisse lesen und exportieren |
 
 `transition(state, action)` prüft eine Aktion und liefert eine Kopie des nächsten Zustands. Erfolgreiche Aktionen erhöhen die Revision. Diese Funktion enthält weder Netzwerkzugriffe noch React-Zustand. Sie muss bei gleichem Zustand und gleicher Aktion immer dasselbe Ergebnis liefern.
 
 Die Figurenposition ist **phasenlokal**: 0 bedeutet vor dem ersten Feld, 1–8 bezeichnen die Felder der aktuellen Phase. Die Zuordnung in die 48 Felder lautet `phase * 8 + position - 1`. Ein hoher Wurf wird bei 8 begrenzt. Ein besetztes reguläres Feld wird bis zum nächsten freien Feld übersprungen, höchstens bis 8. Dort dürfen mehrere Figuren warten.
 
-`Pawn.members` enthält Indizes in `setup.names` und `setup.participantIds`. Das bedienende Teammitglied ergibt sich aus `memberTurn % members.length`. Der Zähler wird nach dem abgeschlossenen Figurenzug weitergeschaltet und beim Phasenwechsel beibehalten.
+`Pawn.members` enthält Indizes in `setup.names` und `setup.participantIds`. Ab `memberTurn` wird das nächste nicht pausierte Teammitglied bestimmt. Nach dem abgeschlossenen Figurenzug wird weitergeschaltet; die Rotation bleibt über Phasenwechsel erhalten. `Game.pausedParticipants` speichert pausierte Personen. Bei vollständiger Pause ohne offene Besprechung gilt `stage: paused` und `turn: -1`.
 
-Die aktuelle Besetzung umfasst 1–6 Personen. Einzelne Figuren sind immer möglich; Teams sind bei vier Personen 2+2, bei fünf 2+3 und bei sechs 2+2+2 oder 3+3. Die Auswahl wird erst beim Spielstart festgeschrieben. Ein späterer Wiedereintritt mit neuer BBB-ID kann über `rebind` einem abwesenden Spielplatz zugeordnet werden.
+Die aktuelle Besetzung umfasst 1–6 Personen. Einzelne Figuren sind immer möglich; Teams sind bei vier Personen 2+2, bei fünf 2+3 und bei sechs 2+2+2 oder 3+3. Nach dem Spielstart ändern `pause-participant`, `resume-participant` und `add-participant` die Teilnahme. `finish-paused-discussion` beendet eine offene Besprechung ohne aktives Teammitglied. Alle vier Aktionen benötigen Präsentatorrechte und Protokoll 4. `rebind` bleibt für ältere Historien lesbar. Pausierte Plätze zählen zur Grenze von sechs; vorhandene Teams werden beim Nachrücken auf höchstens drei Personen ergänzt. [Einstiegsregeln, Rückkehr und Prüfungen](osh-planspiel-teilnehmerwechsel-2026-11-19.md).
 
 ## 6. Einen Spielzug durch alle Schichten verfolgen
 
@@ -149,8 +151,8 @@ store.send({ type: 'roll', die: rollDie() });
 Der Ablauf ist:
 
 1. `Store.send` sperrt Eingaben beim Laden, bei einer offenen Aktion und nach Verlassen der Konferenz.
-2. `validateSubmission` prüft Rechte und ruft die Regelprüfung auf. Beim Start wird zusätzlich die aktuelle Teilnehmerliste geprüft.
-3. `plugin.tsx` verpackt die Aktion als `Envelope` mit `protocol: 3`, einer UUID und der bisherigen `baseRevision`.
+2. `validateSubmission` prüft Rechte und ruft die Regelprüfung auf. Beim Start und bei Teilnehmerwechseln wird zusätzlich die aktuelle Teilnehmerliste geprüft; der Replay verwendet keine aktuelle Anwesenheit.
+3. `plugin.tsx` verpackt die Aktion als `Envelope` mit `protocol: 4`, einer UUID und der bisherigen `baseRevision`.
 4. `actionChannel` wählt den Kanal. `pushEntry` übergibt das Ereignis an BBB; die Oberfläche zeigt zunächst `pending`.
 5. BBB liefert die gespeicherten Ereignisse samt `createdBy`, `createdAt`, `entryId` und `channelName` zurück.
 6. `replay` ordnet und prüft diese Ereignisse, wendet die Regeln an und liefert den gemeinsamen Zustand.
@@ -160,7 +162,7 @@ Es gibt keinen vorauseilenden lokalen Spielstand. Nach zehn Sekunden ohne Bestä
 
 | Kanal | BBB-Schreibrecht | Aktionen |
 | --- | --- | --- |
-| `game-events` | `presenter` | Sichtbarkeit, Start, Fazit, Phasenwechsel, Neuzuordnung; Zusatzfragen im Fazit |
+| `game-events` | `presenter` | Sichtbarkeit, Start, Fazit, Phasenwechsel, Teilnehmerverwaltung, Abschluss pausierter Besprechungen; Zusatzfragen im Fazit |
 | `game-turns` | `all` | Würfeln und Besprechung durch die zugeordnete aktive Person |
 
 Beide Kanäle erlauben weder Ersetzen noch Löschen. `all` bedeutet, dass BBB den Kanal für alle öffnet; die App prüft beim Replay zusätzlich die aktive Person. Vertraut wird ausschließlich der von BBB gelieferten Absenderkennung, nicht einer Identität im Aktionsinhalt. Der Bestätigungsschlüssel kombiniert Kanal, Absender und Ereignis-ID.
@@ -186,7 +188,7 @@ const entry = (id, revision, channel, actor, action) => ({
   entryId: String(id).padStart(4, '0'),
   createdAt: `2026-11-06T10:00:0${id}.000Z`,
   createdBy: actor, channelName: channel,
-  payloadJson: { protocol: 3, id: `demo-${id}`, baseRevision: revision, action }
+  payloadJson: { protocol: 4, id: `demo-${id}`, baseRevision: revision, action }
 });
 const result = replay([
   entry(1, 0, 'game-events', 'user-0', { type: 'start', setup }),
@@ -241,7 +243,7 @@ Bei einer inkompatiblen Änderung reicht eine höhere App-Version nicht aus. Ere
 
 ### Beispiel C: Würfelanimation anbinden
 
-**Geplante Erweiterung, auch nicht Bestandteil von pilot.13.** Die vorhandenen GIF-/MP4-Dateien sind Gestaltungsmuster und zeigen absichtlich immer die 5. Sie dürfen deshalb nicht unverändert jeden echten Wurf illustrieren.
+**Geplante Erweiterung, auch nicht Bestandteil von pilot.14.** Die vorhandenen GIF-/MP4-Dateien sind Gestaltungsmuster und zeigen absichtlich immer die 5. Sie dürfen deshalb nicht unverändert jeden echten Wurf illustrieren.
 
 Ein passender Implementierungsweg ist eine React-Komponente wie `<DiceAnimation value={game.die} />`, deren Ergebnis aus dem bestätigten Zustand stammt. Ein neuer bestätigter `roll` löst genau eine lokale Animation aus. Das Ereignis muss anhand einer stabilen Kennung beziehungsweise des Übergangs zum bestätigten Zustand erkannt werden; allein `game.die` genügt nicht, weil zwei aufeinanderfolgende Würfe dieselbe Zahl haben können. Bei erstmaligem Laden einer vorhandenen Historie soll sofort die ruhende Ergebnisansicht erscheinen.
 
@@ -260,15 +262,16 @@ npm run build
 ruby -c deploy/room.rb
 ```
 
-Die 44 TypeScript-Tests decken Regeln, alle Figurenmodi, Rechte, Ereignisreihenfolge, Teilnehmeraufnahme und den Mischwert ab. Die Ruby-Prüfung kontrolliert die Syntax des Raumadapters; sie führt ihn nicht auf einem Server aus.
+Die 59 TypeScript-Tests decken Regeln, alle Figurenmodi, Rechte, Ereignisreihenfolge, Teilnehmeraufnahme und den Mischwert ab. Die Ruby-Prüfung kontrolliert die Syntax des Raumadapters; sie führt ihn nicht auf einem Server aus.
 
 Nach Erstellung eines zur Version passenden Pakets:
 
 ```sh
-python3 tests/install_test.py
+python3 -m unittest discover -s tests -p '*_test.py'
+ruby tests/update_rooms_test.rb
 ```
 
-Diese sechs Tests vergleichen unter anderem eingebettete Dateien mit dem Build, verwerfen manipulierte Pakete, schützen bestehende Release-Dateien und verhindern Raumaktivierung bei fehlgeschlagener HTTPS-Prüfung. Der Test lädt den generierten Installer unter `output/releases/<Paketversion>/`; ohne diesen ist er noch nicht ausführbar. Er benötigt keinen BBB-Server und keine sudo-Rechte.
+Die 18 Python-Tests umfassen Ideen-Dienst, Installer und Zwei-Raum-Update; die fünf Ruby-Tests prüfen die Manifeständerung einschließlich pilot.14. Die sechs Installer-Tests vergleichen unter anderem eingebettete Dateien mit dem Build, verwerfen manipulierte Pakete, schützen bestehende Release-Dateien und verhindern Raumaktivierung bei fehlgeschlagener HTTPS-Prüfung. Der Test lädt den generierten Installer unter `output/releases/<Paketversion>/`; ohne diesen ist er noch nicht ausführbar. Er benötigt keinen BBB-Server und keine sudo-Rechte.
 
 Für eine echte BBB-Abnahme mindestens zwei Identitäten verwenden und Spielstart, eigenen Wurf ohne Präsentationsrecht, Zugwechsel, Phasenstopp, Fazitpflicht und Export prüfen. Für Teamrotation und Wiederbeitritt sind weitere Fälle erforderlich. Der lokale Prüfstand ersetzt diese Abnahme nicht.
 
@@ -276,11 +279,11 @@ Für eine echte BBB-Abnahme mindestens zwei Identitäten verwenden und Spielstar
 
 Die Versionsnummer muss vor dem Paketieren feststehen. **`npm run package` schreibt vorhandene lokale Dateien unter derselben Versionsnummer erneut.** Es macht selbst keinen neuen Build. Bereits veröffentlichte Releases deshalb erhalten und Änderungen unter einer neuen Version bauen.
 
-Für ein zukünftiges Release, beispielsweise pilot.14:
+Für ein zukünftiges Release, beispielsweise pilot.15:
 
-1. `npm version 0.1.0-pilot.14 --no-git-tag-version` aktualisiert Paketdatei und Lockfile.
+1. `npm version 0.1.0-pilot.15 --no-git-tag-version` aktualisiert Paketdatei und Lockfile.
 2. Die Version in `deploy/install.py` und im Einraumadapter `deploy/room.rb` nachführen. Diese Dateien werden auch als geprüfte Helfer für Assetprüfung und -bereitstellung gebündelt; den Einraum-Installer nicht auf die bestehende Zwei-Raum-Konfiguration anwenden.
-3. Für den aktuellen Updatepfad `deploy/update-rooms.rb` (erlaubte Ziel-/Vorversionen), `deploy/update-rooms.py` (Rückweg) und `scripts/package.mjs` (archiviertes Rückwegpaket) gemeinsam nachführen. Der Stand pilot.13 aktualisiert beide vorhandenen Räume und verwendet pilot.12 als Rückweg. Niemals Rückwegprüfsummen aus einem veränderten Build unter altem Versionsnamen erzeugen.
+3. Für den aktuellen Updatepfad `deploy/update-rooms.rb` (erlaubte Ziel-/Vorversionen), `deploy/update-rooms.py` (Rückweg) und `scripts/package.mjs` (archiviertes Rückwegpaket) gemeinsam nachführen. Der Stand pilot.14 aktualisiert beide vorhandenen Räume und verwendet pilot.12 als Rückweg. Niemals Rückwegprüfsummen aus einem veränderten Build unter altem Versionsnamen erzeugen.
 4. Neue Kartensets mit neuen festen Kennungen anlegen und in `card-sets.ts` registrieren. Bereits ausgelieferte Inhalte nicht unter derselben Kennung ändern. Bei neuen Assets die Freigabelisten mitführen; Anleitung und Changelog aktualisieren.
 
 Danach:
@@ -290,8 +293,7 @@ npm run typecheck
 npm test
 npm run build
 npm run package
-python3 tests/install_test.py
-python3 tests/update_rooms_test.py
+python3 -m unittest discover -s tests -p '*_test.py'
 ruby tests/update_rooms_test.rb
 ```
 
@@ -306,7 +308,7 @@ Der Betreiber stellt den Inhalt von `plugin/` unter einem unveränderlichen HTTP
 Beispielwert vor URL-Kodierung und API-Signierung; die Domain ist ein Platzhalter:
 
 ```json
-[{"url":"https://bbb.example.org/plugins/osh-planspiel/0.1.0-pilot.13/manifest.json"}]
+[{"url":"https://bbb.example.org/plugins/osh-planspiel/0.1.0-pilot.14/manifest.json"}]
 ```
 
 Vorhandene Plugins in der Liste erhalten. Die API-Signierung erledigt die bestehende serverseitige Integration; ihr Geheimnis gehört nicht in den Browsercode. Manifest und Assets müssen für BBB und die Browser erreichbar sein. HTTPS-Auslieferung, Inhaltstypen, Integritätsprüfung und gegebenenfalls CORS auf der Zielinstallation prüfen. Eine bloße Moderatorenrolle im Meeting reicht für die Installation nicht aus.
@@ -332,7 +334,7 @@ Der bisherige Einraum-Aufruf `install-pilot.py` ist für den aktuellen Zwei-Raum
 
 ### Individuelle Kartensets
 
-`setup.cardSetId` bindet die Auswahl an die Partie. Ohne Angabe bleibt der Originalstapel aktiv. `card-sets.ts` löst alle stabilen Kartenkennungen auf; `remainingInPhase` zählt ausschließlich geeignete Karten. Das Ziehen entfernt die erste passende Kennung aus dem gemeinsam gemischten Reststapel. Alte Phasenkarten bleiben ungezogen; leere Phasen greifen nicht auf fremde Fragen zurück. Neue Ereignisse verwenden Protokoll 3, vorhandene Originalhistorien mit Protokoll 2 bleiben lesbar. Statische Set-Versionen beim Ändern der Inhalte nicht überschreiben. [Daten, Regeln, Tests und vollständige Fragenlisten](osh-planspiel-update-vier-ideen-2026-11-10.md). Die beiden bisherigen Sets behalten je 47 Fragen; die vier neuen haben je 87. Titelvorschläge für die neuen Sets berücksichtigen zusätzlich die stabile Ideenkennung aus beiden Räumen. Die Oberflächenzählung wird aus den Karten berechnet.
+`setup.cardSetId` bindet die Auswahl an die Partie. Ohne Angabe bleibt der Originalstapel aktiv. `card-sets.ts` löst alle stabilen Kartenkennungen auf; `remainingInPhase` zählt ausschließlich geeignete Karten. Das Ziehen entfernt die erste passende Kennung aus dem gemeinsam gemischten Reststapel. Alte Phasenkarten bleiben ungezogen; leere Phasen greifen nicht auf fremde Fragen zurück. Individuelle Kartensets benötigen mindestens Protokoll 3. pilot.14 sendet Protokoll 4 und liest vorhandene Historien mit Protokoll 2/3 weiter. Statische Set-Versionen beim Ändern der Inhalte nicht überschreiben. [Daten, Regeln, Tests und vollständige Fragenlisten](osh-planspiel-update-vier-ideen-2026-11-10.md). Die beiden bisherigen Sets behalten je 47 Fragen; die vier neuen haben je 87. Titelvorschläge für die neuen Sets berücksichtigen zusätzlich die stabile Ideenkennung aus beiden Räumen. Die Oberflächenzählung wird aus den Karten berechnet.
 
 ### Dauerhafte Ideenverwaltung
 
