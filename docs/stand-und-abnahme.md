@@ -1,9 +1,10 @@
 # Aktueller Stand und Abnahme
 
-Stand: **19. November 2026** · pilot.16 wurde in beiden Räumen aktiviert. Nummernvergabe, Speicherung und Wiederaufnahme wurden in einer echten BBB-Konferenz geprüft; im zweiten Raum wurde die geladene Version bestätigt. **pilot.17 ist in beiden Räumen aktiviert; Zentrierung, Klappanzeige und Nummerneingabe wurden in einer frischen BBB-Konferenz geprüft.** SDK **1.0.0-beta.3**, Ereignisprotokoll **5** (Historien 2/3/4 lesbar), Export 4, Import 3/4. Gezielte Funktionsprüfungen, keine vollständige Abnahme aller Spielformen und BBB-Medienfunktionen.
+**13. Dezember 2026 · 0.1.0-pilot.20.** SDK **1.0.0-beta.3**, Ereignisprotokoll **5** (Historien 2/3/4 lesbar), Export **4**, Import **3/4**. Die [Releaseprüfung](osh-planspiel-pilot20.md) umfasst den Build und einen Browserprüfstand mit simulierten BBB-Ereignissen. Die nachfolgenden nativen Tests beziehen sich jeweils auf die angegebene Version.
 
 ## Implementiert
 
+- pilot.20 ergänzt den Startbereich vor dem Ring, sichtbare Perspektiven belegter Felder, eine schaltbare Legende und das OSH-Zahnrad. Alle sechs persönlichen Pläne besitzen einen Phasenzoom. [Mobile Bedienung](osh-planspiel-bedienungsanleitung-online.md#auf-dem-smartphone-spielen).
 - Seit pilot.16 aktiviert: sechsstellige Spielnummer, dauerhafter Spielspeicher, Fortsetzen im selben Raum mit neuer Teilnehmerzuordnung, Import 3/4 als neue Kopie. [Details und Grenzen](osh-planspiel-spielnummer-2026-11-19.md).
 
 - Alternative Original-/Individualauswahl; sechs Sets: zwei unveränderte mit je 47 und vier neue mit je 87 phasenbezogenen Fragen, gemeinsamer Set-Kennung und Wiederherstellung beim späteren Beitritt.
@@ -26,6 +27,7 @@ Stand: **19. November 2026** · pilot.16 wurde in beiden Räumen aktiviert. Numm
 
 | Ebene | Nachweis |
 | --- | --- |
+| pilot.20, Browserprüfstand | 6 Ansichten auf großer und kleiner Fläche, Phasenzoom, Legende, Lesen, Querformat und Zugwechsel. 78 TypeScript-, 41 Python- und 6 Ruby-Tests bestanden. [Prüfprotokoll](osh-planspiel-pilot20.md). |
 | Abschlussprüfung pilot.17, nativ | Zweiter Raum: Fortsetzen nach Konferenzende, zwei neue Kennungen, Leitungswechsel, vollständig abwesendes Team, Aufnahme im Fazit, Phasenwechsel und Speicherfehler mit Wiederholung. Importformate 3/4, Raumtrennung, Kopieren und 27 Zustandsprüfungen bestanden. [Nachweis und Grenzen](osh-planspiel-abnahme-2026-11-19.md). |
 | Oberflächenkorrektur pilot.17, lokal | Zentrierung und sichtbare Klappanzeige in neun Browserfällen, Tastatur, Typprüfung, 66 TypeScript-, 40 Python- und sechs Ruby-Tests sowie Paket geprüft; anschließend für beide Räume aktiviert und in Beispielraum A nativ geprüft. |
 | Spielnummer pilot.16, nativ | Beide Raumversionen und zwölf HTTPS-Dateien bestätigt; in Beispielraum A Nummer, Speicherung, späterer Client und exakte Wiederaufnahme nach Konferenzneubeginn geprüft. [Umfang und Grenzen](osh-planspiel-spielnummer-2026-11-19.md#native-bbb-prüfung-am-19-november-2026). |
@@ -52,9 +54,9 @@ Die historische pilot.5-Partie wurde von den vorhandenen Teilnehmenden bedient u
 
 Die [Abschlussprüfung mit pilot.17](osh-planspiel-abnahme-2026-11-19.md) bestätigt auch Wiederaufnahme im zweiten Raum, Rollenwechsel während des Spiels und Dateiimport 3/4. Eine gezielt blockierte Speicheranfrage wurde im eigenen Browser abgefangen und erfolgreich wiederholt. Produktiver Dienst-/Serverneustart und konkurrierende Fortsetzung bleiben nativ ungeprüft; Dauerhaftigkeit über getrennte Prozesse und konkurrierende Zugriffe sind lokal geprüft.
 
-pilot.15 ist aktiviert und die Leseansicht in beiden Räumen nativ geprüft. Späterer Beitritt, gespeicherte Änderungen, Raumtrennung und Neuladen sind bestätigt. Kontrollierter Präsentatorwechsel mit geöffneter Bibliothek, absichtlich verweigerter Zugriff, Dienstfehler und leere Sammlung bleiben für diese Funktion nativ offen; diese Fälle sind lokal geprüft. [Ablauf und Rückweg](osh-planspiel-ideensammlung-2026-11-19.md#aktivierung-und-rückweg).
+Mit pilot.15 wurde die Leseansicht in beiden Räumen nativ geprüft. Späterer Beitritt, gespeicherte Änderungen, Raumtrennung und Neuladen sind bestätigt. Kontrollierter Präsentatorwechsel mit geöffneter Bibliothek, absichtlich verweigerter Zugriff, Dienstfehler und leere Sammlung bleiben für diese Funktion nativ offen; diese Fälle sind lokal geprüft. [Ablauf und Rückweg](osh-planspiel-ideensammlung-2026-11-19.md#aktivierung-und-rückweg).
 
-pilot.14 wurde zuvor für beide Räume aktiviert und dort geladen; der aktuelle Plugin-Stand ist pilot.17, der Speicherdienst bleibt bei pilot.16. Persönliche 2D-/3D-Ansichten, eigene Züge, Teamübernahme und die wichtigsten Teilnehmerwechsel sind nativ geprüft. [Gemeinsames Update und Rückweg zu pilot.12](osh-planspiel-update-vier-ideen-2026-11-10.md). Die folgenden erweiterten Abnahmefälle bleiben offen:
+Die Raumverweise für pilot.20 und die HTTPS-Auslieferung wurden in beiden Piloträumen geprüft. Der Speicherdienst bleibt bei pilot.16. Die früheren nativen Prüfungen gelten für die in der Tabelle genannten Stände. Bei der Abnahme einer neuen Konferenz zusätzlich auf einem iPhone und einem Android-Gerät mit Kamera, Tastatur und nach einem Verbindungswechsel testen. Weitere offene Fälle sind unten aufgeführt.
 
 1. Zeitgleiche Verwaltungsaktionen nativ prüfen; Präsentatorwechsel während des Spiels ist bestätigt.
 2. Weitere Teamaufteilungen und Teamrotation über die Phasengrenze durchspielen; geprüft wurde 2+2 mit Erweiterung auf 3+2 einschließlich eines pausierten Platzes.
@@ -68,7 +70,7 @@ Anlegen, Speichern, Wiederladen, Löschen und Raumtrennung der Ideenverwaltung s
 
 ## Grenzen und fachlich offene Punkte
 
-Seit pilot.16 sind dauerhafte Speicherung, Fortsetzen per Nummer im selben Raum und Dateiimport als Kopie aktiviert. Die Nummer ersetzt keine Datensicherung; für eine Wiederaufnahme ist eine neue Konferenz desselben Raums nötig. Die separat gespeicherten Ideenvorlagen bleiben dagegen in der JSON-Datei erhalten; ihre Sicherung gehört zur Serveradministration. Fazit-Entwürfe sind bis zum Speichern lokal. Münzwertung, automatisches Neumischen und automatische Abschlussfragen sind nicht implementiert. Die Startposition und die endgültige redaktionelle Auswahl des Kartenstapels sind offen; bei Originalkarten wird die Verwendung aller 87 Kartenpositionen ausdrücklich gewählt. Alternativ stehen zwei unveränderte individuelle Sets mit je 47 Fragen und vier zusätzliche Sets mit je 87 Fragen zur Verfügung.
+Seit pilot.16 sind dauerhafte Speicherung, Fortsetzen per Nummer im selben Raum und Dateiimport als Kopie aktiviert. Die Nummer ersetzt keine Datensicherung; für eine Wiederaufnahme ist eine neue Konferenz desselben Raums nötig. Die separat gespeicherten Ideenvorlagen bleiben dagegen in der JSON-Datei erhalten; ihre Sicherung gehört zur Serveradministration. Fazit-Entwürfe sind bis zum Speichern lokal. Münzwertung, automatisches Neumischen und automatische Abschlussfragen sind nicht implementiert. In neuen Partien stehen die Figuren vor dem ersten Feld. Die redaktionelle Auswahl des Originalstapels bleibt offen. Bei Originalkarten wird die Verwendung aller 87 Kartenpositionen ausdrücklich gewählt. Alternativ stehen zwei unveränderte individuelle Sets mit je 47 Fragen und vier zusätzliche Sets mit je 87 Fragen zur Verfügung.
 
 Die [Würfelanimation](wuerfelanimation.md) liegt als Entwurf vor. Ihre Integration ist keine bereits ausgelieferte Funktion.
 

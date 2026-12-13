@@ -2,6 +2,20 @@
 
 Dieses Changelog unterscheidet Änderungen der Dokumentation von App-Releases. Der Eintrag einer geplanten Funktion bedeutet keine Auslieferung. Historische Einträge wurden am 6. November 2026 aus den vorhandenen Änderungs- und Prüfunterlagen zusammengestellt.
 
+## 2026-12-13 – pilot.20 · Startfeld, Perspektiven und OSH-Symbol
+
+- Neue Partien beginnen in jeder Phase außerhalb des Rings. Wer eine Eins würfelt, erreicht das erste freie Feld. Gespeicherte Partien behalten ihre bisherige Startregel (#5).
+- Eine zusätzliche Farbmarkierung und der ausgeschriebene Name der Perspektive machen belegte Felder verständlich. Die Legende lässt sich auf allen sechs Plänen einblenden (#6).
+- Die Gesamtansichten zeigen das OSH-Zahnrad ohne Schriftzug (#10). Die Spielhinweise verlinken die Herkunft des Spiels und das Dokumentationsrepo (#16).
+- Die Kartenauswahl erklärt den gemischten Originalstapel und die phasengebundenen Fragensets (#3). Die Karteninhalte bleiben erhalten.
+- Beide Raumverweise und die HTTPS-Auslieferung von pilot.20 sind geprüft. Laufende Sitzungen behalten die beim Konferenzstart geladene Version.
+- [Browserprüfung und Testumfang](docs/osh-planspiel-pilot20.md) · [Bedienungsanleitung als PDF](pdf/OSH-Planspiel_Bedienungsanleitung_Online_v0.1.0-pilot.20.pdf).
+
+## 2026-12-13 – pilot.19 und pilot.18 · Ansicht und Orientierung
+
+- pilot.19 passt die Oberfläche an die verfügbare Fläche an. Am Smartphone gibt es eine Phasenleiste, den Spielplan mit zwei Zoomstufen und einen Lesemodus (#12). Die Informationen zum Zug stehen auf ruhigem Hintergrund.
+- pilot.18 richtet die Felder der räumlichen Spielpläne an sechs Sektoren aus. Jedes dunkle Sammelfeld beendet seine Phase (#9).
+
 ## 2026-11-19 – Abschlussprüfung zu Teilnehmerwechsel und Spielspeicher
 
 - pilot.17 unverändert in echten BBB-Konferenzen geprüft: Wiederaufnahme im zweiten Raum mit gleicher Nummer, zwei neuen Kennungen und exakt erhaltenem Fortschritt/Fazit; regulärer Zug und Teamrotation nach Fortsetzung.

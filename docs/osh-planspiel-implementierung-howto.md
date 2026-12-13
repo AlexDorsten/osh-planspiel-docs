@@ -2,11 +2,11 @@
 
 > Betriebsangaben sind anonymisierte Beispiele. [Platzhalter und Übertragung auf eine eigene Instanz](datenschutz-und-betriebsbeispiele.md) vor der Ausführung beachten.
 
-Stand: **19. November 2026** · Quellstand **0.1.0-pilot.17**, Speicherdienst **0.1.0-pilot.16**. pilot.16 wurde für beide Räume aktiviert und die Wiederaufnahme gezielt nativ geprüft. pilot.17 korrigiert ausschließlich die Oberfläche und ist ebenfalls für beide Räume aktiviert und gezielt nativ geprüft. Ereignisprotokoll **5**, Historien 2/3/4 lesbar, Export 4, Import 3/4. [Funktions- und Prüfstand](osh-planspiel-spielnummer-2026-11-19.md).
+**13. Dezember 2026 · Plugin 0.1.0-pilot.20**, Speicherdienst **0.1.0-pilot.16**. Ereignisprotokoll **5**, Historien 2/3/4 lesbar, Export 4, Import 3/4. [Funktions- und Prüfstand](osh-planspiel-pilot20.md).
 
-Dieses How-to führt durch den vorhandenen Quellcode: lokal bauen, einen gemeinsamen Spielzug nachvollziehen, Änderungen implementieren, prüfen und als BBB-Plugin ausliefern. Es setzt Grundkenntnisse in TypeScript, React und Terminalbefehlen voraus. Das Dokumentationsrepository enthält diese Anleitung; für die Befehle wird zusätzlich die Arbeitskopie des Anwendungsprojekts mit `apps/osh-planspiel/` benötigt.
+Dieses How-to führt durch den Quellcode, den Aufbau eines Spielzugs, die Prüfung und die Auslieferung als BBB-Plugin. Es setzt Grundkenntnisse in TypeScript, React und Terminalbefehlen voraus. Ihr braucht die separate Arbeitskopie des Anwendungsprojekts mit `apps/osh-planspiel/`. Führt Skripte und Prüfungen direkt auf dem Zielserver in einem getrennten Arbeitsverzeichnis aus. Die angegebenen Pfade und Adressen sind Beispiele.
 
-> Plugin- und Dienstversion sind ab pilot.17 absichtlich verschieden: Die UI-Korrektur benötigt keinen Dienstwechsel. Der Zwei-Raum-Updater prüft den vorhandenen pilot.16-Speicherdienst vor der Raumänderung.
+> Das Plugin verwendet weiterhin den Speicherdienst aus pilot.16. Der Raum-Updater prüft dessen Erreichbarkeit, Dienstkennung und Datenformat. Eine vollständige Versionsprüfung des Speicherdienstes erfolgt separat.
 
 ## 1. Was wird implementiert?
 
@@ -139,7 +139,7 @@ Die globale Sichtbarkeit liegt im gemeinsamen Spielzustand. Zusätzlich existier
 
 `transition(state, action)` prüft eine Aktion und liefert eine Kopie des nächsten Zustands. Erfolgreiche Aktionen erhöhen die Revision. Diese Funktion enthält weder Netzwerkzugriffe noch React-Zustand. Sie muss bei gleichem Zustand und gleicher Aktion immer dasselbe Ergebnis liefern.
 
-Die Figurenposition ist **phasenlokal**: 0 bedeutet vor dem ersten Feld, 1–8 bezeichnen die Felder der aktuellen Phase. Die Zuordnung in die 48 Felder lautet `phase * 8 + position - 1`. Ein hoher Wurf wird bei 8 begrenzt. Ein besetztes reguläres Feld wird bis zum nächsten freien Feld übersprungen, höchstens bis 8. Dort dürfen mehrere Figuren warten.
+Die Figurenposition gilt innerhalb einer Phase. **0** liegt vor dem Ring. Neue Spiele beginnen in jeder Phase bei 0. Die gespeicherte Startregel älterer Spiele mit Start auf 1 bleibt beim Laden und Wiedergeben erhalten. Nur für Positionen 1–8 gilt `phase * 8 + position - 1`. Ein besetztes reguläres Zielfeld führt zum nächsten freien Feld, spätestens zum Sammelfeld 8. Dort dürfen mehrere Figuren warten. Überzählige Augen verfallen.
 
 `Pawn.members` enthält Indizes in `setup.names` und `setup.participantIds`. Ab `memberTurn` wird das nächste nicht pausierte Teammitglied bestimmt. Nach dem abgeschlossenen Figurenzug wird weitergeschaltet; die Rotation bleibt über Phasenwechsel erhalten. `Game.pausedParticipants` speichert pausierte Personen. Bei vollständiger Pause ohne offene Besprechung gilt `stage: paused` und `turn: -1`.
 
@@ -209,7 +209,7 @@ console.log('Anna steht auf Feld 3; Ben ist am Zug.');
 JS
 ```
 
-## 7. Lokal mit zwei Personenansichten prüfen
+## 7. Mit zwei simulierten Konferenzmitgliedern prüfen
 
 Nach dem Build:
 
@@ -226,7 +226,7 @@ http://127.0.0.1:8896/?room=ideas-a&role=viewer&user=user-1
 
 Beide Fenster müssen denselben `room`-Wert und unterschiedliche `user`-Werte verwenden. Die voreingestellte Liste enthält Anna, Ben, Clara, David, Ella und Finn. Für einen Zweipersonentest im ersten Fenster nur Anna und Ben auswählen. Die App über den Galerieeintrag öffnen, Materialbestätigung setzen und starten. Im zweiten Fenster erscheint vor dem Start die gespeicherte Ideensammlung; anschließend das Spielfeld. Anna würfelt und bestätigt die Besprechung; danach kann Ben ohne Präsentationsrecht würfeln.
 
-Der Prüfstand nutzt das echte Plugin-Bundle und SDK, simuliert aber Konferenz, Rollen und Transport. Er läuft nur auf `127.0.0.1`; er gehört nicht auf den BBB-Server. Die simulierten BBB-Ereignisse liegen im Prozessspeicher. Der echte lokale Speicherdienst legt Ideen und Spiele unter `output/fixture-ideas/` ab; diese Daten überstehen einen Prozessneustart. Mit neuem `meeting`-Wert im selben vorkonfigurierten `room` lässt sich eine Fortsetzung über Konferenzen hinweg prüfen. Mit Strg+C beenden.
+Der Prüfstand nutzt das echte Plugin-Bundle und SDK, simuliert aber Konferenz, Rollen und Transport. Der Prüfstand bindet ausschließlich an `127.0.0.1`. Nutzt ein isoliertes Testverzeichnis mit fiktiven Daten und lasst die Testports von außen unzugänglich. Die simulierten BBB-Ereignisse liegen im Prozessspeicher. Der echte lokale Speicherdienst legt Ideen und Spiele unter `output/fixture-ideas/` ab; diese Daten überstehen einen Prozessneustart. Mit neuem `meeting`-Wert im selben vorkonfigurierten `room` lässt sich eine Fortsetzung über Konferenzen hinweg prüfen. Mit Strg+C beenden.
 
 Für die Regression des früheren Startfehlers kann an die Präsentierenden-URL `&entropy=2147483649` angehängt werden. Der lokale Prüfstand ersetzt einmalig den nächsten 32-Bit-Zufallswert. `randomSeed` muss daraus einen Wert im Bereich 1–2.147.483.647 erzeugen, damit der Start bestätigt wird. Diese Testoption wird nicht ausgeliefert.
 
@@ -248,7 +248,7 @@ Bei einer inkompatiblen Änderung reicht eine höhere App-Version nicht aus. Ere
 
 ### Beispiel C: Würfelanimation anbinden
 
-**Geplante Erweiterung, auch nicht Bestandteil von pilot.17.** Die vorhandenen GIF-/MP4-Dateien sind Gestaltungsmuster und zeigen absichtlich immer die 5. Sie dürfen deshalb nicht unverändert jeden echten Wurf illustrieren.
+**Geplante Erweiterung, auch nicht Bestandteil von pilot.20.** Die vorhandenen GIF-/MP4-Dateien sind Gestaltungsmuster und zeigen absichtlich immer die 5. Sie dürfen deshalb nicht unverändert jeden echten Wurf illustrieren.
 
 Ein passender Implementierungsweg ist eine React-Komponente wie `<DiceAnimation value={game.die} />`, deren Ergebnis aus dem bestätigten Zustand stammt. Ein neuer bestätigter `roll` löst genau eine lokale Animation aus. Das Ereignis muss anhand einer stabilen Kennung beziehungsweise des Übergangs zum bestätigten Zustand erkannt werden; allein `game.die` genügt nicht, weil zwei aufeinanderfolgende Würfe dieselbe Zahl haben können. Bei erstmaligem Laden einer vorhandenen Historie soll sofort die ruhende Ergebnisansicht erscheinen.
 
@@ -267,16 +267,16 @@ npm run build
 ruby -c deploy/room.rb
 ```
 
-Die 66 TypeScript-Tests decken Regeln, alle Figurenmodi, Rechte, Ereignisreihenfolge, Teilnehmeraufnahme und den Mischwert ab. Die Ruby-Prüfung kontrolliert die Syntax des Raumadapters; sie führt ihn nicht auf einem Server aus.
+Die 78 TypeScript-Tests prüfen unter anderem Zugregeln, Figurenmodi, Rechte, Ereignisreihenfolge und Ansichten. Die Ruby-Syntaxprüfung führt den Raumadapter nicht aus.
 
-Nach Erstellung eines zur Version passenden Pakets:
+Nach dem Build zuerst `npm run package` ausführen. Für die Pakettests anschließend die folgenden Befehle verwenden.
 
 ```sh
 python3 -m unittest discover -s tests -p '*_test.py'
 ruby tests/update_rooms_test.rb
 ```
 
-Die 40 Python-Tests umfassen Ideen-Dienst (neun), Spielspeicher/HTTP (sieben), Installer (sieben), Dienstupdate (acht) und Zwei-Raum-Update (neun). Sechs Ruby-Tests mit 26 Assertions prüfen die Manifeständerung einschließlich pilot.17. Der UI-Updater muss eine ältere Dienstversion abweisen und beim Update oder Rückweg jeden Dienstneustart vermeiden. Der generierte Installer unter `output/releases/<Paketversion>/` wird gegen die Quelldateien geprüft; deshalb vor diesen Tests bauen und paketieren. Die Tests benötigen keinen BBB-Server oder sudo, aber lokale Loopback-Ports.
+41 Python- und 6 Ruby-Tests prüfen unter anderem den Speicherdienst, die Installer und die Änderung der Raumverweise. Diese Tests nutzen Loopback-Ports und erfordern kein sudo. Für den geprüften Build sind alle [125 automatisierten Tests](osh-planspiel-pilot20.md) bestanden.
 
 Für eine echte BBB-Abnahme mindestens zwei Identitäten verwenden und Spielstart, eigenen Wurf ohne Präsentationsrecht, Zugwechsel, Phasenstopp, Fazitpflicht und Export prüfen. Für Teamrotation und Wiederbeitritt sind weitere Fälle erforderlich. Der lokale Prüfstand ersetzt diese Abnahme nicht.
 
@@ -284,14 +284,14 @@ Für eine echte BBB-Abnahme mindestens zwei Identitäten verwenden und Spielstar
 
 Die Versionsnummer muss vor dem Paketieren feststehen. **`npm run package` schreibt vorhandene lokale Dateien unter derselben Versionsnummer erneut.** Es macht selbst keinen neuen Build. Bereits veröffentlichte Releases deshalb erhalten und Änderungen unter einer neuen Version bauen.
 
-Für ein zukünftiges Release, beispielsweise pilot.18:
+Für die nächste Version dient pilot.21 hier als Beispiel.
 
-1. `npm version 0.1.0-pilot.18 --no-git-tag-version` aktualisiert Paketdatei und Lockfile.
+1. `npm version 0.1.0-pilot.21 --no-git-tag-version` aktualisiert Paketdatei und Lockfile.
 2. Die Version in `deploy/install.py` und im Einraumadapter `deploy/room.rb` nachführen. Diese Dateien werden auch als geprüfte Helfer für Assetprüfung und -bereitstellung gebündelt; den Einraum-Installer nicht auf die bestehende Zwei-Raum-Konfiguration anwenden.
-3. Für den aktuellen Updatepfad `deploy/update-rooms.rb` (erlaubte Ziel-/Vorversionen), `deploy/update-rooms.py` (Rückweg) und `scripts/package.mjs` (archiviertes Rückwegpaket) gemeinsam nachführen. pilot.17 aktualisiert beide vorhandenen Räume und verwendet pilot.16 als Plugin-Rückweg. Der Speicherdienst bleibt bei pilot.16; `deploy/install-ideas.py`, die systemd-Unit und `deploy/update-ideas.py` bleiben unverändert. Der gebündelte Diensthelfer wird vom UI-Updater ausschließlich mit `check` aufgerufen. Nur bei tatsächlichen Dienständerungen einen eigenen geprüften Dienstupdatepfad vorbereiten. Niemals Rückwegprüfsummen aus einem veränderten Build unter altem Versionsnamen erzeugen.
+3. Für das Update `deploy/update-rooms.rb` (erlaubte Versionen), `deploy/update-rooms.py` (Vorprüfung und Rückweg) und `scripts/package.mjs` (archiviertes Rückwegpaket) gemeinsam nachführen. pilot.20 verwendet pilot.19 als Rückweg. Der Speicherdienst bleibt bei pilot.16. Für die Rückwegprüfung die unveränderten archivierten Dateien verwenden.
 4. Neue Kartensets mit neuen festen Kennungen anlegen und in `card-sets.ts` registrieren. Bereits ausgelieferte Inhalte nicht unter derselben Kennung ändern. Bei neuen Assets die Freigabelisten mitführen; Anleitung und Changelog aktualisieren.
 
-Danach:
+Anschließend auf dem Zielserver prüfen und paketieren.
 
 ```sh
 npm run typecheck
@@ -302,7 +302,7 @@ python3 -m unittest discover -s tests -p '*_test.py'
 ruby tests/update_rooms_test.rb
 ```
 
-Das Paketverzeichnis enthält das statische Archiv, `install-pilot.py`, `install-ideas.py`, **`update-ideas.py`**, den selbstständigen Zwei-Raum-Aufruf **`update-rooms.py`** und `SHA256SUMS`. Der Zwei-Raum-Aufruf enthält den Diensthelfer für die Prüfung des unveränderten pilot.16-Dienstes. pilot.17 führt keinen Dienstwechsel aus; Konfiguration, Ideen und Spielstände bleiben erhalten. Das JavaScript besitzt zusätzlich einen SHA-384-Integritätswert im Manifest. `release.json` beschreibt Version, SDK, alle Kartensets, ihre Phasenverteilungen sowie die Lese-/Schreibrechte und das Aktualisierungsintervall der Ideensammlung.
+Das Paketverzeichnis enthält das statische Archiv, `install-pilot.py`, `install-ideas.py`, `update-ideas.py`, den eigenständigen Zwei-Raum-Updater **`update-rooms.py`** und `SHA256SUMS`. Für pilot.20 genügt der Raum-Updater. Das Manifest enthält einen SHA-384-Integritätswert für das JavaScript. `release.json` beschreibt Version, SDK, Kartensets, Phasenverteilungen und die Einbindung der Ideensammlung.
 
 ## 11. In BBB einbinden und aktualisieren
 
@@ -313,7 +313,7 @@ Der Betreiber stellt den Inhalt von `plugin/` unter einem unveränderlichen HTTP
 Beispielwert vor URL-Kodierung und API-Signierung; die Domain ist ein Platzhalter:
 
 ```json
-[{"url":"https://bbb.example.org/plugins/osh-planspiel/0.1.0-pilot.17/manifest.json"}]
+[{"url":"https://bbb.example.org/plugins/osh-planspiel/0.1.0-pilot.20/manifest.json"}]
 ```
 
 Vorhandene Plugins in der Liste erhalten. Die API-Signierung erledigt die bestehende serverseitige Integration; ihr Geheimnis gehört nicht in den Browsercode. Manifest und Assets müssen für BBB und die Browser erreichbar sein. HTTPS-Auslieferung, Inhaltstypen, Integritätsprüfung und gegebenenfalls CORS auf der Zielinstallation prüfen. Eine bloße Moderatorenrolle im Meeting reicht für die Installation nicht aus.
@@ -322,18 +322,19 @@ Eine neue Konferenz anlegen und die tatsächlich geladene Script-Adresse prüfen
 
 ### Beispielraum A und Beispielraum B
 
-Die vorhandenen Räume sind mit dem pilot.16-Speicherdienst eingerichtet. Der nachfolgende Ablauf beschreibt die UI-Korrektur pilot.17. Der Aufruf ist ausdrücklich an beide Raumidentitäten gebunden und erhält andere Apps, Ideenbestände und Einstellungen. Für fremde Instanzen oder weitere Räume ist ein eigener geprüfter Adapter nötig.
+Beide Beispielräume verwenden bereits den Speicherdienst aus pilot.16. Der Updater ist an den vorgesehenen Server und beide Raumidentitäten gebunden. Für eine andere Instanz die Zuordnungen anpassen und den Adapter erneut prüfen. In diesem Beispiel liegt eine identische Kopie von `update-rooms.py` unter dem eindeutigen Namen `pilot20.py`, zusammen mit einer dazu passenden Prüfsummendatei. Die Prüfsumme des Skripts mit dem [Releasewert](quellstand-und-pruefungen.md) abgleichen.
 
 ```sh
-cd /srv/osh-planspiel-example/osh-planspiel-oberflaeche-20261119
+cd /srv/osh-planspiel-example/pilot20
 sha256sum -c SHA256SUMS
-sudo python3 -I update-rooms.py check
-sudo python3 -I update-rooms.py apply
+python3 -I /srv/osh-planspiel-example/pilot20/pilot20.py verify-package
+sudo python3 -I /srv/osh-planspiel-example/pilot20/pilot20.py check
+sudo python3 -I /srv/osh-planspiel-example/pilot20/pilot20.py apply
 ```
 
-`check` prüft Paket, SDK, beide Ideen-Zuordnungen, bekannte Dienstdateien, den aktiven pilot.16-Dienst und die tatsächlichen MeetingStarter-Parameter in einer zurückgerollten Transaktion. Eine ältere Dienstversion blockiert dieses UI-Update. `apply` stellt die zwölf statischen Dateien bereit, vergleicht ihre HTTPS-Auslieferung und ersetzt beide Raumverweise in einer gemeinsamen Datenbanktransaktion. Zwischenzeitlich geänderte Raumwerte werden abgewiesen. Kein Dienst wird neu gestartet und Nginx wird nicht neu geladen. Laufende Konferenzen behalten ihre Version; neue Konferenzen laden pilot.17.
+`verify-package` prüft das Paket, die bisherige HTTPS-Auslieferung und den Speicherdienst. `verified-not-applied` bestätigt ausschließlich die Prüfung. `check` prüft zusätzlich SDK, Raumzuordnungen und Konfiguration in einer zurückgerollten Transaktion. `apply` führt die Vorprüfung durch, installiert zwölf statische Dateien, prüft die HTTPS-Auslieferung und ändert beide Raumverweise in einer Transaktion. Erst nach dem erneuten Auslesen beider Verweise meldet der Updater `configured`. Kontrolliert dabei die Zielversion `0.1.0-pilot.20`. Dienste und laufende Konferenzen bleiben unverändert. Prüft die neue Version in einer frisch gestarteten Konferenz.
 
-Der Bericht liegt unter `/srv/osh-planspiel-example/osh-planspiel-card-update.json`, das Journal mit vorherigen Raumwerten unter `<UPDATE_JOURNAL_DIR>/cards-*`. `rollback` prüft die archivierten Hashes und HTTPS-Dateien der installierten pilot.16 und setzt beide Plugin-Verweise zurück. Der Speicherdienst bleibt bei pilot.16; Ideen, Spielstände und Konfiguration werden nicht geschrieben.
+Für den Rückweg auf pilot.19 auf dem Zielserver `sudo python3 -I /srv/osh-planspiel-example/pilot20/pilot20.py rollback` aufrufen. Der Updater prüft die archivierten Hashes und HTTPS-Dateien der Vorversion. Er setzt beide Raumverweise zurück. Ideen, Spielstände und Dienstkonfiguration bleiben erhalten. Die internen Protokolle enthalten Raumdaten und gehören nicht ins öffentliche Repository.
 
 Für den früheren Wechsel von pilot.15 auf pilot.16 war dagegen ein gemeinsames Plugin-/Dienstupdate nötig: nur Speicherdienst neu starten, das Nginx-Limit auf 512 KiB erhöhen und Nginx neu laden. Diesen historischen Paketpfad nicht mit dem UI-Update verwechseln. [Spielnummer: Aktivierung und Rückweg](osh-planspiel-spielnummer-2026-11-19.md#aktivierung-und-rückweg).
 
@@ -341,7 +342,7 @@ Der bisherige Einraum-Aufruf `install-pilot.py` eignet sich nicht für den aktue
 
 ### Individuelle Kartensets
 
-`setup.cardSetId` bindet die Auswahl an die Partie. Ohne Angabe bleibt der Originalstapel aktiv. `card-sets.ts` löst alle stabilen Kartenkennungen auf; `remainingInPhase` zählt ausschließlich geeignete Karten. Das Ziehen entfernt die erste passende Kennung aus dem gemeinsam gemischten Reststapel. Alte Phasenkarten bleiben ungezogen; leere Phasen greifen nicht auf fremde Fragen zurück. Individuelle Kartensets benötigen mindestens Protokoll 3. pilot.16 und pilot.17 senden Protokoll 5 und lesen vorhandene Historien mit Protokoll 2/3/4 weiter. Statische Set-Versionen beim Ändern der Inhalte nicht überschreiben. [Daten, Regeln, Tests und vollständige Fragenlisten](osh-planspiel-update-vier-ideen-2026-11-10.md). Die beiden bisherigen Sets behalten je 47 Fragen; die vier neuen haben je 87. Titelvorschläge für die neuen Sets berücksichtigen zusätzlich die stabile Ideenkennung aus beiden Räumen. Die Oberflächenzählung wird aus den Karten berechnet.
+`setup.cardSetId` bindet die Auswahl an die Partie. Ohne Angabe bleibt der Originalstapel aktiv. `card-sets.ts` löst alle stabilen Kartenkennungen auf; `remainingInPhase` zählt ausschließlich geeignete Karten. Das Ziehen entfernt die erste passende Kennung aus dem gemeinsam gemischten Reststapel. Alte Phasenkarten bleiben ungezogen; leere Phasen greifen nicht auf fremde Fragen zurück. Individuelle Kartensets benötigen mindestens Protokoll 3. pilot.20 sendet Protokoll 5 und liest vorhandene Historien mit Protokoll 2/3/4 weiter. Statische Set-Versionen beim Ändern der Inhalte nicht überschreiben. [Daten, Regeln, Tests und vollständige Fragenlisten](osh-planspiel-update-vier-ideen-2026-11-10.md). Die beiden bisherigen Sets behalten je 47 Fragen; die vier neuen haben je 87. Titelvorschläge für die neuen Sets berücksichtigen zusätzlich die stabile Ideenkennung aus beiden Räumen. Die Oberflächenzählung wird aus den Karten berechnet.
 
 ### Dauerhafte Ideenverwaltung
 
@@ -365,7 +366,7 @@ Die Auswahl in `views.ts` ist absichtlich kein gemeinsames Spielereignis. In `ap
 
 `bitmap-geometry.ts` enthält drei bildspezifische Zuschnitte, neu vermessene Körperkonturen und jeweils 48 gemessene Markermittelpunkte. `board-contour.ts` verbindet die Konturpunkte mit tangentenstetigen kubischen Kurven. Eine SVG-Alpha-Maske in den ursprünglichen 1672 × 941 Bildkoordinaten glättet nur die Außenkante um 0,35 Quellpixel. Der Los-Pfeil des Tischmodells hat eine eigene Form. Die Werkstatt und die Spiellandschaft enthalten bereits im Original keinen Los-Pfeil. Die Illustrationen werden als PNGs dargestellt. In pilot.10 wurden die drei PNGs gezielt im unteren rechten Sektor korrigiert und mit „Verteilung“ beschriftet. Alle 24 Marker dieses Sektors wurden neu vermessen; ein benachbarter Marker in der Werkstatt wurde um wenige Pixel nachgeführt. Der Bildgenerator kann auch dekorative Details leicht verändern; Bildkorrekturen deshalb immer gegen die vorige Fassung prüfen. Bei neuen PNGs müssen Kontur und Marker erneut vermessen und visuell geprüft werden.
 
-`BitmapBoard` legt Feldhinweise und bewegliche Hütchen über das PNG. Ein CSS-Größencontainer skaliert Bild und Overlay gemeinsam. **Legende einblenden** ergänzt die Feldarten. Alle drei räumlichen Ansichten haben eine feste Perspektive und einen erhöht wirkenden rechten Kartenbereich. Es handelt sich um eine Darstellung ohne WebGL und ohne zusätzliches Backend.
+`BitmapBoard` legt Feldhinweise und bewegliche Hütchen über das PNG. `board-details.tsx` platziert den gemeinsamen Startbereich außerhalb des Rings und das OSH-Symbol in der Mitte. `field-key.tsx` verbindet Feldfarben und Perspektiven mit der Legende. Bei **Phase** berücksichtigt der vergrößerte Ausschnitt wartende Figuren am Start. Die drei räumlichen Ansichten haben eine feste Perspektive und benötigen kein WebGL.
 
 Seit pilot.8 setzt `App` für die Bitmap-IDs die Klasse `osh-bitmap-scene` und `--table-surface`. Drei `table-*.png` bilden den Tisch; der Lieferumfang bleibt bei zwölf statischen Dateien. `TableAccessories` zeigt die reale Kartenanzahl und über `<Die value={game.die}/>` den bestätigten Wurf. `die.tsx` projiziert einen gerundeten Körper mit gleichen Raumkanten. Flächennormalen und Augen drehen sich gemeinsam; gegenüberliegende Werte ergeben sieben. Der bestätigte Wert liegt oben, beide sichtbaren Seiten besitzen perspektivisch gesetzte Augen. Vor dem ersten Wurf steht ein Fragezeichen. Die Komponente sendet keine Aktionen und würfelt nicht selbst. Sie zeigt einen ruhenden Würfel; eine Wurfanimation bleibt eine separate Erweiterung.
 
@@ -397,7 +398,7 @@ Am 10. November 2026 wurden Typprüfung, 44 TypeScript-Tests, Build/Paket, sechs
 
 Direkt in BBB wurden zuvor Teilnehmerauswahl, Warteansicht, Spielstart, ein bestätigter Würfelwurf und die Wiederherstellung beim späteren Beitritt beobachtet. Der Nutzer hat bestätigt, dass der Startfehler nicht mehr auftritt. Ein vollständiger Live-Durchlauf aller Teamvarianten und Phasen bleibt offen.
 
-Der Pilot hat keinen Spielstandimport, keine Münzwertung, kein automatisches Neumischen und keine dauerhafte Speicherung laufender Partien über das Meetingende hinweg. Ein JSON-Export ist kein bereits implementierter Wiederaufnahmeweg. Die endgültige Startposition und redaktionelle Auswahl der 87 Kartenpositionen sind weiterhin fachlich offen. Breakout-Aktivierung ist im Manifest ausgeschaltet.
+Partien werden seit pilot.16 dauerhaft gespeichert. Die Wiederaufnahme erfolgt im selben Raum per Spielnummer. Importdateien im Format 3 oder 4 erzeugen eine neue Kopie. Münzwertung und automatisches Neumischen sind nicht implementiert. Die Breakout-Aktivierung ist im Manifest ausgeschaltet.
 
 Die Würfelanimation ist ein Entwurf. Diese Anleitung dokumentiert ihre mögliche Anbindung; sie meldet keine bereits erfolgte Integration.
 

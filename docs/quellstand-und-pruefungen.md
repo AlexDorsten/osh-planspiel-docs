@@ -1,6 +1,20 @@
 # Quellstand und Prüfungen
 
-Stand: **19. November 2026** · pilot.16 wurde in beiden Räumen aktiviert. Nummernvergabe, Speicherung und Wiederaufnahme wurden in einer echten BBB-Konferenz geprüft; im zweiten Raum wurde die geladene Version bestätigt. **pilot.17 ist in beiden Räumen aktiviert; Zentrierung, Klappanzeige und Nummerneingabe wurden in einer frischen BBB-Konferenz geprüft.** Quellstand **0.1.0-pilot.17**, SDK **1.0.0-beta.3**, Ereignisprotokoll **5**, Export **4**, Import **3/4**.
+**13. Dezember 2026 · 0.1.0-pilot.20** · SDK **1.0.0-beta.3**, Ereignisprotokoll **5**, Export **4**, Import **3/4**. [Prüfprotokoll und mobile Ansichten](osh-planspiel-pilot20.md).
+
+## Geprüfte Dateien von pilot.20
+
+| Datei | SHA-256 |
+| --- | --- |
+| `manifest.json` | `0bd870cdd503aaa8eb9101ae972c4f6fbd9a36a32cfde0d82149ca915fb4cebc` |
+| `OshPlanspielPlugin.js` | `6f165b6ba1b436cdeb86e52c2372dde7a7b62b1b4f1edda611e4f9c5a4359bd4` |
+| `release.json` | `b9805bd9695f1b1aaa3794de8bf55337629562c4fa10145ac75cd759bc6ffe8f` |
+| `osh-planspiel-0.1.0-pilot.20.tar.gz` | `1531cadcb4d8fa4fe6c22fbfc5675f897a52b1ec5324280a1de698322477b9ef` |
+| `update-rooms.py` | `11c861fe543b0bae1c3e42399346aeb901868769efb732899654a22fbf6faf41` |
+
+Diese Prüfsummen identifizieren den gebauten Stand. Die Aktivierung in einem Raum muss getrennt über Manifest und geladene Version geprüft werden.
+
+## Archiv der Prüfungen vom 19. November 2026 · pilot.17
 
 Die Anwendungsarbeitskopie hat keine eigene Git-Revision. Die SHA-256-Werte bezeichnen die geprüften Quellen relativ zu `apps/osh-planspiel/`; ausführbare Quellen und Installationspakete liegen außerhalb dieses Dokumentationsrepos. Die Umsetzung von #20 ist lokal als Quellsicherung und verifizierter Patch gegen pilot.15 festgehalten; die Oberflächenkorrektur erhält eine eigene Sicherung gegen pilot.16.
 

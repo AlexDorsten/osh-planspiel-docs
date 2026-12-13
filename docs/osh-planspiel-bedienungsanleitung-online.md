@@ -2,11 +2,11 @@
 
 **Bedienungsanleitung und Spielregeln**
 
-Online-Version **0.1.0-pilot.17** · Stand: 19.11.2026 · in beiden Räumen aktiviert. Spielnummer und Wiederaufnahme sind gezielt nativ geprüft. [Prüfumfang](osh-planspiel-spielnummer-2026-11-19.md#native-bbb-prüfung-am-19-november-2026).
+Online-Version **0.1.0-pilot.20** · 13. Dezember 2026 · [PDF](../pdf/OSH-Planspiel_Bedienungsanleitung_Online_v0.1.0-pilot.20.pdf) · [Prüfumfang](osh-planspiel-pilot20.md).
 
-Neu in pilot.15: Alle können vor dem Start die gespeicherten Ideen des Raums ansehen. [Umsetzung, Aktivierung und Live-Prüfung](osh-planspiel-ideensammlung-2026-11-19.md#native-bbb-prüfung-am-19-november-2026).
+Vor dem Start könnt ihr alle gespeicherten Ideen des Raums ansehen. Die Person mit Präsentationsrecht bereitet das Spiel vor. Beim Würfeln bedient ihr eure Figur selbst.
 
-> pilot.17 zentriert die Fortsetzungsleiste und kennzeichnet sie mit Pfeil sowie „Öffnen/Schließen“. Für beide Räume aktiviert und in einer frischen BBB-Konferenz geprüft.
+> Prüft bei abweichenden Schaltflächen die geladene Version. Eine bereits laufende Konferenz behält nach einem Plugin-Update ihren bisherigen Stand.
 
 ## Gemeinsam eine Idee durchspielen
 
@@ -14,9 +14,9 @@ Ihr betrachtet eine Idee für offene Hardware aus unterschiedlichen Blickwinkeln
 
 Das Spiel läuft im Präsentationsbereich von BigBlueButton (BBB). Ihr sprecht über die Videokonferenz und seht denselben Spielstand. **1 bis 6 Personen** können mitspielen. Auch allein ist es möglich; dann fehlen die Impulse anderer Personen.
 
-![Beispielansicht: Ben ist für Team 1 am Zug.](../assets/osh-planspiel-eigener-zug-pilot10.png)
+![Mobile Ansicht mit Phasenleiste, Gesamtplan mit Legende, vergrößerter Phase und Lesemodus](../assets/pilot20/mobil.png)
 
-*Ansicht aus dem lokalen Browserprüfstand. Die BBB-Umgebung kann anders aussehen; die Bedienung innerhalb des Spiels ist gleich.*
+*Beispielpartie mit fiktiven Namen. OSH-Symbol von Macklin Chaffee, [OSHWA](https://oshwa.org/resources/open-source-hardware-logo/), CC-SA.*
 
 ## In vier Schritten loslegen
 
@@ -29,7 +29,7 @@ Das Spiel läuft im Präsentationsbereich von BigBlueButton (BBB). Ihr sprecht �
 
 ## Ein gespeichertes Spiel fortsetzen
 
-**Vor dem Spielstart** öffnet die Spielleitung mit BBB-Präsentationsrecht den Bereich **„Spiel fortsetzen oder Datei importieren“ oberhalb von „Euer Planspiel vorbereiten“**. Dort die sechsstellige Nummer eingeben und **„Spielstand laden“** wählen. Idee und Speicherzeit prüfen, die gespeicherten Spielplätze den Anwesenden zuordnen und **„Zuordnung bestätigen und fortsetzen“** anklicken. Fehlende Personen pausieren automatisch. Ab pilot.17 zeigen „Öffnen/Schließen“ und ein Pfeil den Klappzustand.
+**Vor dem Spielstart** öffnet die Spielleitung auf der Einstiegsseite mit BBB-Präsentationsrecht den Bereich **„Spiel fortsetzen oder Datei importieren“**. Dort die sechsstellige Nummer eingeben und **„Spielstand laden“** wählen. Idee und Speicherzeit prüfen, die gespeicherten Spielplätze den Anwesenden zuordnen und **„Zuordnung bestätigen und fortsetzen“** anklicken. Fehlende Personen pausieren automatisch. Ab pilot.17 zeigen „Öffnen/Schließen“ und ein Pfeil den Klappzustand.
 
 Das funktioniert in einer **neuen Konferenz desselben Raums**. Läuft bereits eine Partie, erscheint diese Vorbereitung nicht; bloßes Neuladen startet keine neue Konferenz. Ohne Präsentationsrecht ist die Eingabe nicht sichtbar.
 
@@ -82,7 +82,7 @@ Die **Spielleitung ist die Person mit BBB-Präsentationsrecht**. Das muss nicht 
 | 5 | Fünf Figuren | Ein 2er-Team und ein 3er-Team |
 | 6 | Sechs Figuren | Drei 2er-Teams oder zwei 3er-Teams |
 
-6. Unter „Offene Regeln für diesen Test“ wählt die Spielleitung die **Startposition**: vor dem ersten Feld oder auf dem ersten Feld. Diese Auswahl gilt in allen sechs Phasen. Standard ist „Vor dem ersten Feld“.
+6. Neue Partien beginnen in jeder Phase gemeinsam auf **Start** außerhalb des Rings. Eine Eins führt auf das erste Feld, falls es frei ist. Ist das Zielfeld belegt, geht die Figur bis zum nächsten freien Feld vor, höchstens bis zum Sammelfeld.
 7. Wählt **87 Originalkarten** oder **individuelle Fragen** mit passendem Set. Danach **Planspiel beginnen** anklicken.
 
 **Vor dem Klick prüfen:** Stimmen Idee, Namen, Reihenfolge und Teams? Nach dem Start kann die Spielleitung über **Mitspielende** abwesende Personen pausieren, zurückgekehrte Personen wieder aufnehmen und neue Personen hinzufügen.
@@ -141,7 +141,7 @@ Unter **Fragekarten verwenden** stehen zwei alternative Optionen. Bei **individu
 
 Der **Originalstapel** enthält 87 Kartenpositionen und wird über alle Phasen hinweg verwendet. Die beiden bisherigen Sets haben acht Fragen je Phase, sieben bei Grundlagen. Die vier neuen 87er-Sets haben je 15 Fragen in Entwicklung, Produktion und Nutzung sowie je 14 in Verteilung, Lebensende und Grundlagen. Ihr zieht daraus nur Fragen zur laufenden Phase, ohne Wiederholung. Nicht gezogene Karten vergangener Phasen werden später nicht nachgeholt. Ist der Phasenvorrat leer, diskutiert ihr ohne weitere Karte; Fazit und Phasenwechsel funktionieren weiterhin. Die Anzeige unterscheidet Phasenvorrat und Gesamtstapel.
 
-Ein **pinker Kreis mit Fragezeichen** kennzeichnet ein reguläres Fragefeld. Beim Landen zieht die App automatisch eine Fragekarte, solange für die Phase eine Karte verfügbar ist. Die Karte erscheint neben dem Spielplan. Lest die Frage und besprecht sie im Zusammenhang mit eurer Idee und der aktuellen Phase.
+Ein **pinker Kreis mit Fragezeichen** kennzeichnet ein reguläres Fragefeld. Beim Landen zieht die App automatisch eine Fragekarte, solange für die Phase eine Karte verfügbar ist. Die Karte erscheint neben dem Spielplan oder unter der Phasenleiste. Lest die Frage und besprecht sie im Zusammenhang mit eurer Idee und der aktuellen Phase.
 
 Die Rollenbezeichnung auf der Karte liefert eine Perspektive für die Frage. Sie weist den Mitspielenden **keine feste persönliche Rolle** zu. Es ist immer nur eine Karte gleichzeitig offen. Bei „Besprochen - weiter“ wird sie auf den Ablagestapel gelegt.
 
@@ -175,21 +175,31 @@ Beispiel: Anna, Ben und Clara bilden Team 1. Anna bedient dessen ersten Zug, Ben
 3. Die Spielleitung trägt das Ergebnis in **Gemeinsames Fazit** ein und klickt auf **Fazit speichern**. Erst die Speicherbestätigung zeigt, dass der Text im gemeinsamen Spielstand angekommen ist. Die übrigen Personen sehen das gespeicherte Fazit.
 4. Mit **Gemeinsam zur nächsten Phase** setzt die Spielleitung fort. Dafür muss ein nicht leeres Fazit gespeichert sein. Wenn der Text danach noch geändert wurde, zuerst erneut speichern.
 
-Zu Beginn jeder neuen Phase stehen alle Figuren wieder an der gewählten Startposition. Die erste nicht pausierte Figur beginnt; die abwechselnde Bedienung innerhalb der Teams wird fortgesetzt. Nach Phase 6 heißt die Schaltfläche **Spiel abschließen**. Danach könnt ihr alle sechs Fazits gemeinsam ansehen und exportieren.
+Zu Beginn jeder neuen Phase stehen alle Figuren wieder auf **Start** vor dem ersten Feld. Die erste nicht pausierte Figur beginnt; die abwechselnde Bedienung innerhalb der Teams wird fortgesetzt. Nach Phase 6 heißt die Schaltfläche **Spiel abschließen**. Danach könnt ihr alle sechs Fazits gemeinsam ansehen und exportieren.
 
 <!-- pagebreak -->
 
 ## 4. Ansichten, Ergebnisse und Hilfe
 
-### Die Oberfläche bedienen
+### Auf dem Smartphone spielen
+
+Die App passt sich der verfügbaren Fläche an. Auch eine schmale Präsentationsfläche auf dem Computer kann die kompakte Ansicht auslösen.
+
+- **A · Phasenleiste.** Im Hochformat seht ihr die acht Felder der aktuellen Phase über der Frage. Wer am Zug ist, würfelt unten und beendet dort die Besprechung.
+- **B · Spielplan.** Tippt auf die Leiste oder das Brettsymbol. **Gesamt** zeigt das ganze Brett, **Phase** vergrößert den aktuellen Abschnitt. **Legende** erklärt Farben und Sonderfelder. **Zurück** führt zum Zug.
+- **C · Lesemodus.** Bei einer Frage oder Perspektive öffnet **Lesemodus** den Text in Großschrift. **Zurück** schließt ihn wieder.
+
+Im Querformat steht das Brett links neben dem Zug, wenn genug Platz verfügbar ist. Das Gruppensymbol zeigt die Mitspielenden mit ihrer aktuellen Perspektive. Unter **Mehr** findet ihr die Ansichtswahl, Spielnummer, Fazits und Export. Unterstützte Geräte können dort nach dem eigenen bestätigten Wurf kurz vibrieren.
+
+### Persönliche Ansicht und Spielhilfen
 
 - **Mitspielende** zeigt Spielplätze, Pausen und Anwesenheit; die Spielleitung kann hier die Teilnahme verwalten.
 - **Aktueller Zug** zeigt aktive Person, Würfelzahl, Perspektive oder Karte und die passenden Bedienknöpfe.
 - **Fazits** zeigt alle gespeicherten Zusammenfassungen. **Werte** zeigt die Wertdimensionen als Gesprächshilfe.
-- Die **Ansichtsauswahl oben** bietet sechs persönliche Varianten: **1 – 2D – Klar**, **2 – 2D – Werkstatt**, **3 – 2D – Dialog**, **7 – 3D – Bitmap-Tischmodell**, **8 – 3D – Bitmap-Werkstatt** und **9 – 3D – Bitmap-Spiellandschaft**. Die bisherigen Ansichten 4–6 sind entfernt; eine gespeicherte Auswahl wird automatisch auf die entsprechende Bitmap-Variante umgestellt. 7–9 zeigen das ganze illustrierte Brett auf einer passenden Tischfläche mit plastischem Kartenbereich. Jede Person kann unabhängig wählen, auch ohne Präsentationsrecht. Die eigene Auswahl ändert weder den Spielstand noch die Ansicht anderer Personen.
-- In den Tischszenen 7–9 zeigt der Kartenstapel die verbleibenden Karten, der ruhende räumliche Würfel den letzten bestätigten Wurf auf seiner Oberseite. Auch beide sichtbaren Seitenflächen tragen Augen. Vor dem ersten Wurf steht ein Fragezeichen. Beide sind Anzeigen; bedient wird der Zug über die gewohnten Knöpfe im Kartenbereich. Bei wenig Platz werden die Requisiten ausgeblendet. **Gemeinsames Fazit** öffnet die Fazitübersicht. Längere Karten lassen sich rechts scrollen.
+- Die **Ansichtsauswahl oben oder unter „Mehr“** bietet sechs persönliche Varianten: **1 – 2D – Klar**, **2 – 2D – Werkstatt**, **3 – 2D – Dialog**, **7 – 3D – Bitmap-Tischmodell**, **8 – 3D – Bitmap-Werkstatt** und **9 – 3D – Bitmap-Spiellandschaft**. Die bisherigen Ansichten 4–6 sind entfernt; eine gespeicherte Auswahl wird automatisch auf die entsprechende Bitmap-Variante umgestellt. 7–9 zeigen das ganze illustrierte Brett auf einer passenden Tischfläche mit plastischem Kartenbereich. Jede Person kann unabhängig wählen, auch ohne Präsentationsrecht. Die eigene Auswahl ändert weder den Spielstand noch die Ansicht anderer Personen.
+- Auf großen Bildschirmen in den Tischszenen 7–9 zeigt der Kartenstapel die verbleibenden Karten, der ruhende räumliche Würfel den letzten bestätigten Wurf auf seiner Oberseite. Auch beide sichtbaren Seitenflächen tragen Augen. Vor dem ersten Wurf steht ein Fragezeichen. Beide sind Anzeigen; bedient wird der Zug über die gewohnten Knöpfe im Kartenbereich. Bei wenig Platz werden die Requisiten ausgeblendet. **Gemeinsames Fazit** öffnet die Fazitübersicht. Längere Karten lassen sich rechts scrollen.
 - In 3D bewegen sich Hütchen auf dem Brett; in 2D bleiben die runden Spielfiguren. Auf den 3D-Feldern stehen keine Feldnummern. Alle Ansichten verwenden dieselben acht Felder je Phase.
-- **Gesamten Spielplan zeigen** bzw. **Rundkurs vergrößern** ändert bei Ansicht 1–3 den Bildausschnitt. In den Bitmap-Ansichten 7–9 zeigt **Legende einblenden** die Perspektiven und Feldarten; **Legende ausblenden** schafft mehr Platz für das Brett. Alle räumlichen Ansichten haben eine feste Perspektive. Die rechte Seitenleiste erhält in 3D einen dezenten schwebenden Effekt.
+- Am Computer wechselt ihr mit **Phase vergrößern** und **Alle Phasen zeigen** den Ausschnitt. Bei den Ansichten 1–3 könnt ihr auch den Rundkurs vergrößern. **Legende einblenden** und **Legende ausblenden** funktionieren in allen sechs Ansichten. Eine zusätzliche Farbmarkierung zeigt bei besetzten Perspektivfeldern die Feldfarbe. In der Übersicht der Mitspielenden steht die Perspektive auch als Text.
 - Die Auswahl bleibt im Browser für eure BBB-Kennung gespeichert. Nach Neuladen oder Wiederöffnen wird sie wiederhergestellt. Eine neue Kennung oder gelöschter beziehungsweise gesperrter Browserspeicher kann die Auswahl zurücksetzen.
 - **Spielhinweise** zeigt eine Kurzerklärung. **Zur Präsentation** schließt die Ansicht ohne Datenverlust: bei der Spielleitung für alle, sonst nur für euch selbst. Über den Apps-Bereich öffnet ihr sie wieder.
 
@@ -214,7 +224,7 @@ In einer neuen Konferenz desselben Raums lässt sich das Original per Nummer for
 
 ### Regeln und Grenzen der aktuellen Testfassung
 
-- **Startposition:** Noch nicht endgültig festgelegt; die Auswahl vor dem Spiel gilt für die gesamte Partie.
+- **Ältere Partien** behalten beim Fortsetzen ihre gespeicherte Startregel. In solchen Partien können Figuren schon vor dem ersten Wurf auf Feld 1 stehen.
 - **Karten:** Originalstapel mit 87 Positionen einschließlich Wiederholungen oder ein individuelles Set mit 47 beziehungsweise 87 Fragen. Die Auswahl gilt für die gesamte Partie. Bei leerem Phasenvorrat ohne weitere Karte diskutieren; kein automatisches Neumischen.
 - **Phasenabschluss:** Das gemeinsame schriftliche Fazit ist verbindlich. Eine zusätzliche Abschlussfrage pro Person wird nicht automatisch erzwungen.
 - **Wertung:** Münzen, Münzvergabe per Gruppenkonsens und Vorher-/Nachher-Auswertung sind noch nicht umgesetzt. Es gibt keinen berechneten Punktestand.
